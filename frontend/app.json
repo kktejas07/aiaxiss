@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "AI Axiss Inc",
+    "slug": "aiaxiss",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "aiaxiss",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Local development stack only (mirrors the Dockploy services).
+# In Dockploy, use the three already-created services instead of this file:
+# database = ai-axiss-inc-aqjh5g (Postgres), backend = Backend app, frontend = Frontend app.
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: aiaxiss-db
+      POSTGRES_USER: aiaxiss-user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aiaxiss-local-password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aiaxiss-user -d aiaxiss-db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://aiaxiss-user:${POSTGRES_PASSWORD:-aiaxiss-local-password}@database:5432/aiaxiss-db
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Browser on your machine calls the backend published on localhost:3000
+        EXPO_PUBLIC_API_URL: http://localhost:3000
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
