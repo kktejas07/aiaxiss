@@ -59,7 +59,10 @@ repo (`kktejas07/aiaxiss`, branch `main`) as follows:
   (see that service's Environment tab in Dockploy). The hostname
   `ai-axiss-inc-aqjh5g` is the database service name on Dockploy's internal network.
   **Never commit the real password to this repo.**
-- Domain: add one for the backend, container port **3000**.
+- Domain: add **api.aiaxiss.com** with path `/`, container port **3000**, HTTPS on
+  with Let's Encrypt. Add DNS `A` records for both `aiaxiss.com` (frontend) and
+  `api.aiaxiss.com` (backend) pointing to this Dockploy server — HTTPS certificates
+  cannot be issued until they do.
 
 ### Frontend app
 
@@ -67,9 +70,8 @@ repo (`kktejas07/aiaxiss`, branch `main`) as follows:
 - Build Type: **Dockerfile**
 - Docker Context Path: `frontend`
 - Dockerfile Path: `Dockerfile`
-- Build Arg: `EXPO_PUBLIC_API_URL=https://<your-backend-domain>`
-  (frontends bake this in at build time, so set it after the backend domain exists,
-  then redeploy the frontend)
+- Build Arg: `EXPO_PUBLIC_API_URL=https://api.aiaxiss.com`
+  (the value is baked in at build time; it must match the backend domain above)
 - Domain: add one for the frontend, container port **80**.
 
 ### Deploy order
