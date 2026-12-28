@@ -7,6 +7,11 @@ COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 
 COPY . .
+
+# Address of the backend API the contact form posts to. Override as a build arg if it changes.
+ARG VITE_API_URL=https://api.aiaxiss.com
+ENV VITE_API_URL=$VITE_API_URL
+
 RUN npm run build
 
 # Serve stage: plain static hosting of the built site.

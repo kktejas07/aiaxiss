@@ -1,6 +1,6 @@
 # AI AXISS website
 
-React + TypeScript + Tailwind CSS (Vite). 24 pages, dark and light themes, and a scroll-driven animated hero adapted from the MotionSites "Norva" design.
+React + TypeScript + Tailwind CSS (Vite). 22 pages plus a blog, dark and light themes, and an animated light-strand hero.
 
 ## Run it
 
@@ -12,18 +12,29 @@ npm run build    # production files in dist/
 
 ## Before going live
 
-1. **`src/site.ts`** – replace every `[PLACEHOLDER]`: email, phones, WhatsApp, addresses. Set `calendarUrl` for a "Book a call" link and `formEndpoint` for the contact form (without it the form opens the visitor's email app).
-2. **Client names** – `site.clients` is shown publicly on the Home page. Keep only names you have permission to use.
-3. **Placeholders in content** – Careers roles, Team members, Insights articles (`src/data/pages.json`), Case studies, testimonials and legal text (`src/pages/Misc.tsx`).
-4. **Photos** – the founder, team and article boxes are placeholders; swap each for an `<img>`.
-5. **Videos** – the hero background is drawn in code (`NeuralField`), so it needs no video. The orb video in the Key benefits card still loads from MotionSites' servers (URL in `src/site.ts`). Download it into `public/assets/` and point `site.ts` at the local copy so the site does not depend on that link. Check your MotionSites licence covers production use.
-6. **Copy review** – service descriptions, healthcare, banking and public-sector statements are drafts. Remove anything you cannot back up.
+1. **Client names** – `site.clients` in `src/site.ts` is shown publicly on the Home page. Keep only names you have permission to use.
+2. **Legal text** – the Privacy policy and Terms (`src/pages/Misc.tsx`) are plain-language drafts. Have legal counsel review them.
+3. **Copy review** – service descriptions and the healthcare, banking and public-sector statements are drafts. Remove anything you cannot back up.
+4. **Videos** – the looping videos load from MotionSites' servers (URLs in `src/site.ts`). Download them into `public/assets/` and point `site.ts` at the local copies so the site does not depend on those links.
+5. **Book a call** – set `calendarUrl` in `src/site.ts` to show a booking link on the Contact page.
+
+## Contact form
+
+The form posts JSON to `${VITE_API_URL}/api/contact` (default `https://api.aiaxiss.com`), which the
+backend saves in the `enquiries` table. If the backend cannot be reached, the visitor is told to
+email `hr@aiaxiss.com`. To read enquiries, set `ADMIN_TOKEN` on the backend and call
+`GET /api/enquiries` with `Authorization: Bearer <token>`.
+
+## Blog
+
+Insights articles live in `src/data/posts.ts`. Add an entry at the top of the list to publish a new
+post, and add its address to `public/sitemap.xml`.
 
 ## Where things are
 
-- `src/data/home.json`, `capabilities.json`, `pages.json` – page content (edit text here)
-- `src/pages/` – Home, Capabilities, About, Contact, Detail (all solution/service/people pages), Misc (case studies, legal, 404)
-- `src/components/` – Navbar (fixed top bar, mobile menu, theme switch, scroll progress), CityHero (scroll-driven hero), NeuralField (animated network background), Reveal, Footer, shared UI
+- `src/data/home.json`, `capabilities.json`, `pages.json`, `posts.ts` – page and blog content (edit text here)
+- `src/pages/` – Home, Capabilities, About, Contact, Detail (all solution/service/people pages), Blog (Insights list and articles), Misc (legal, 404)
+- `src/components/` – Navbar (fixed top bar, mobile menu, theme switch, scroll progress), StrandsHero (the Home hero with animated light strands), NeuralField (animated network background), Reveal, Footer, shared UI
 - `src/index.css` – theme colors for dark and light
 
 ## Hosting

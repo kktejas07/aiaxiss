@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { nav, site } from '../site';
+import { nav, site, sitemap } from '../site';
 import logoMark from '../assets/logo-mark.png';
-
-const more = [{ to: '/careers', label: 'Careers' }, { to: '/contact', label: 'Talk to us' }];
 
 // Fixed top bar in the style of the MotionSites "Norva" design: links left, wordmark centre, pills right.
 // Over the Home hero it is transparent and always light-on-dark; elsewhere it gets a blurred background.
@@ -16,7 +14,7 @@ export default function Navbar({ light, onToggleTheme }: { light: boolean; onTog
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const onScroll = () => {
-      const track = document.getElementById('city-track');
+      const track = document.getElementById('hero-track');
       setOverHero(!!track && window.scrollY < track.offsetTop + track.offsetHeight - 80);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? window.scrollY / max : 0);
@@ -30,7 +28,7 @@ export default function Navbar({ light, onToggleTheme }: { light: boolean; onTog
   return (
     <>
       <div className="progress-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden />
-      <header className={`${overHero ? 'force-dark bg-transparent' : 'border-b border-line bg-bg/80 backdrop-blur-md'} fixed inset-x-0 top-0 z-50 text-fg transition-colors duration-300`}>
+      <header className={`${overHero && !open ? 'force-dark bg-transparent' : 'border-b border-line bg-bg/80 backdrop-blur-md'} fixed inset-x-0 top-0 z-50 text-fg transition-colors duration-300`}>
         <div className="grid h-14 grid-cols-[auto_1fr] items-center px-4 sm:h-[58px] md:grid-cols-[1fr_auto_1fr]">
           <nav aria-label="Primary" className="hidden gap-6 text-[11px] font-medium uppercase tracking-[0.06em] md:flex">
             {nav.map((item) => (
@@ -44,16 +42,25 @@ export default function Navbar({ light, onToggleTheme }: { light: boolean; onTog
             </button>
             <Link to="/careers" className={`${pill} hidden bg-chip text-fg sm:inline-flex`}>Careers</Link>
             <Link to="/contact" className={`${pill} bg-btn text-white`}>Talk to us</Link>
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} className="flex h-10 w-10 items-center justify-center rounded-full border border-line2 md:hidden">
-              {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="all-pages" className={`${pill} gap-2 border border-line2 text-fg`}>
+              {open ? <X size={15} aria-hidden /> : <Menu size={15} aria-hidden />}
+              <span className="hidden sm:inline">{open ? 'Close' : 'All pages'}</span>
+              <span className="sr-only sm:hidden">{open ? 'Close menu' : 'All pages'}</span>
             </button>
           </div>
         </div>
         {open && (
-          <nav aria-label="Mobile" className="flex flex-col gap-1 border-t border-line bg-bg px-4 pb-4 pt-2 md:hidden">
-            {[...nav, ...more].map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => `flex min-h-[44px] items-center font-display text-lg ${isActive ? 'text-ac' : 'text-fg'}`}>{item.label}</NavLink>
-            ))}
+          <nav id="all-pages" aria-label="All pages" className="max-h-[calc(100vh-58px)] overflow-y-auto border-t border-line bg-bg">
+            <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-8 gap-y-8 px-6 py-8 md:grid-cols-4">
+              {sitemap.map((group) => (
+                <div key={group.title} className="flex flex-col gap-1">
+                  <span className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{group.title}</span>
+                  {group.links.map(([to, label]) => (
+                    <NavLink key={to} to={to} end className={({ isActive }) => `flex min-h-[40px] items-center font-display text-[17px] transition-colors hover:text-ac ${isActive ? 'text-ac' : 'text-fg'}`}>{label}</NavLink>
+                  ))}
+                </div>
+              ))}
+            </div>
           </nav>
         )}
       </header>

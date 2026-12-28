@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
 import pagesData from '../data/pages.json';
+import { useMeta } from '../meta';
 import { Band, Cards, CtaBand, Eyebrow, H2, PageHero, Phones, Slots, Tiles, Wrap, type PhoneData, type Tile } from '../components/ui';
 
 type Section =
@@ -12,7 +12,7 @@ const pages = pagesData as unknown as Record<string, Page>;
 
 export default function Detail({ slug }: { slug: string }) {
   const p = pages[slug];
-  useEffect(() => { document.title = p.title; }, [p]);
+  useMeta(p.title.replace(/^AI AXISS (.)(.*)$/, (_m, a: string, b: string) => `${a.toUpperCase()}${b} | AI AXISS`), p.intro);
   return (
     <>
       <PageHero eyebrow={p.eyebrow} h1={p.h1} intro={p.intro} cta={p.ctaBtn} />

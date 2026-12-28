@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useMeta } from '../meta';
 import { Band, CtaBand, Eyebrow, H2, PageHero, Wrap } from '../components/ui';
 
 // The posts API lives on the backend (api.aiaxiss.com). Override with VITE_API_URL when building.
@@ -16,7 +17,7 @@ type Post = {
 
 export default function News() {
   const [posts, setPosts] = useState<Post[] | null>(null);
-  useEffect(() => { document.title = 'AI AXISS news: HR tech and immigration'; }, []);
+  useMeta('HR tech and immigration news | AI AXISS', 'Short summaries of what is changing in HR technology and US immigration, each linked to its original source.');
   useEffect(() => {
     fetch(`${API_URL}/api/posts?limit=50`)
       .then((r) => (r.ok ? r.json() : { posts: [] }))
