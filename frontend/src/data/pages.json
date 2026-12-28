@@ -231,7 +231,7 @@
    },
    {
     "type": "cards",
-    "title": "From the AXISS Group",
+    "title": "Products from our own team",
     "items": [
      {
       "t": "StudentAlumni.ai",
@@ -892,78 +892,6 @@
   ],
   "cta": "Want these in your inbox? Subscribe to our updates.",
   "ctaBtn": "Subscribe"
- },
- "team": {
-  "title": "AI AXISS team",
-  "eyebrow": "Team",
-  "h1": [
-   "The people",
-   "behind",
-   "the work"
-  ],
-  "intro": "A leadership team across the US and India with backgrounds in engineering, design, security and delivery.",
-  "sections": [
-   {
-    "type": "slots",
-    "title": "Leadership",
-    "ratio": "4 / 5",
-    "items": [
-     {
-      "label": "Photo",
-      "t": "Krishna Chintakayala",
-      "d": "Founder"
-     },
-     {
-      "label": "Photo",
-      "t": "[NAME]",
-      "d": "[ROLE]"
-     },
-     {
-      "label": "Photo",
-      "t": "[NAME]",
-      "d": "[ROLE]"
-     },
-     {
-      "label": "Photo",
-      "t": "[NAME]",
-      "d": "[ROLE]"
-     }
-    ]
-   },
-   {
-    "type": "tiles",
-    "label": "Teams",
-    "title": "How we are organised",
-    "items": [
-     {
-      "t": "Product and design",
-      "d": "Product managers and designers."
-     },
-     {
-      "t": "Engineering",
-      "d": "AI, web, mobile, backend, cloud and data."
-     },
-     {
-      "t": "Delivery and support",
-      "d": "Application support, IT support and QA."
-     },
-     {
-      "t": "Talent",
-      "d": "Recruiters and assessment specialists."
-     },
-     {
-      "t": "Client partners",
-      "d": "Account owners in the US and India."
-     },
-     {
-      "t": "Operations",
-      "d": "Finance, HR and compliance."
-     }
-    ]
-   }
-  ],
-  "cta": "Want to work with this team?",
-  "ctaBtn": "Talk to our team"
  },
  "mobile-apps": {
   "title": "AI AXISS mobile app development",

@@ -4,7 +4,7 @@ The AI AXISS company website with its backend API.
 
 | Piece    | What it is | Where the code lives |
 | -------- | ---------- | -------------------- |
-| Frontend | The company website: React + TypeScript + Tailwind CSS (Vite), 24 pages, dark and light themes. Builds to static files that Dockploy serves with nginx. | `frontend/` |
+| Frontend | The company website: React + TypeScript + Tailwind CSS (Vite), 23 pages, dark and light themes. Builds to static files that Dockploy serves with nginx. | `frontend/` |
 | Backend  | Node.js + Express API on port **3000** | `backend/` |
 | Mobile   | The earlier React Native (Expo) welcome app, kept for reference. Not deployed. | `mobile/` |
 | Database | PostgreSQL 18, already created in Dockploy as service `ai-axiss-inc-aqjh5g` (database `aiaxiss-db`, user `aiaxiss-user`) | Dockploy (not in this repo) |
