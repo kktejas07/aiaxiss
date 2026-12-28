@@ -1,0 +1,90 @@
+{
+ "privacy": {
+  "title": "AI AXISS privacy policy",
+  "h1": [
+   "Privacy",
+   "policy",
+   ""
+  ],
+  "intro": "How AI AXISS collects, uses and protects personal information.",
+  "updated": "[DATE]",
+  "sections": [
+   {
+    "h": "Information we collect",
+    "text": "[YOUR INFORMATION WE COLLECT TEXT]"
+   },
+   {
+    "h": "How we use it",
+    "text": "[YOUR HOW WE USE IT TEXT]"
+   },
+   {
+    "h": "Sharing and disclosure",
+    "text": "[YOUR SHARING AND DISCLOSURE TEXT]"
+   },
+   {
+    "h": "Cookies",
+    "text": "[YOUR COOKIES TEXT]"
+   },
+   {
+    "h": "Data retention",
+    "text": "[YOUR DATA RETENTION TEXT]"
+   },
+   {
+    "h": "Your rights",
+    "text": "[YOUR YOUR RIGHTS TEXT]"
+   },
+   {
+    "h": "Security",
+    "text": "[YOUR SECURITY TEXT]"
+   },
+   {
+    "h": "Contact us",
+    "text": "[YOUR CONTACT US TEXT]"
+   }
+  ]
+ },
+ "terms": {
+  "title": "AI AXISS terms of use",
+  "h1": [
+   "Terms",
+   "of",
+   "use"
+  ],
+  "intro": "The terms that apply when you use this website.",
+  "updated": "[DATE]",
+  "sections": [
+   {
+    "h": "Use of this site",
+    "text": "[YOUR USE OF THIS SITE TEXT]"
+   },
+   {
+    "h": "Intellectual property",
+    "text": "[YOUR INTELLECTUAL PROPERTY TEXT]"
+   },
+   {
+    "h": "Third-party links",
+    "text": "[YOUR THIRD-PARTY LINKS TEXT]"
+   },
+   {
+    "h": "Disclaimers",
+    "text": "[YOUR DISCLAIMERS TEXT]"
+   },
+   {
+    "h": "Limitation of liability",
+    "text": "[YOUR LIMITATION OF LIABILITY TEXT]"
+   },
+   {
+    "h": "Governing law",
+    "text": "[YOUR GOVERNING LAW TEXT]"
+   },
+   {
+    "h": "Changes to these terms",
+    "text": "[YOUR CHANGES TO THESE TERMS TEXT]"
+   },
+   {
+    "h": "Contact us",
+    "text": "[YOUR CONTACT US TEXT]"
+   }
+  ]
+ }
+}

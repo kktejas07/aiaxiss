@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { nav, site, sitemap } from '../site';
+import { nav, site } from '../site';
+import { sitemap } from '../content';
 import logoMark from '../assets/logo-mark.png';
 
 // Fixed top bar in the style of the MotionSites "Norva" design: links left, wordmark centre, pills right.

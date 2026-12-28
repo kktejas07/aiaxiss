@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { site, sitemap } from '../site';
+import { site } from '../site';
+import { contact, isHidden, sitemap, telHref } from '../content';
 import logoMark from '../assets/logo-mark.png';
 
-const cols = sitemap.slice(0, 3);
+const cols = sitemap.filter((g) => g.title !== 'Legal');
 
 export default function Footer() {
   return (
@@ -22,14 +23,14 @@ export default function Footer() {
         <div className="flex min-w-[180px] flex-1 flex-col gap-2.5 text-sm">
           <span className="text-muted">Get in touch</span>
           <Link to="/contact" className="text-sub transition-colors hover:text-fg">Contact us</Link>
-          <span className="text-sub">{site.email}</span>
-          <span className="text-sub">{site.phoneUS}</span>
+          {contact.email && <a href={`mailto:${contact.email}`} className="text-sub transition-colors hover:text-fg">{contact.email}</a>}
+          {contact.phoneUS && <a href={telHref(contact.phoneUS)} className="text-sub transition-colors hover:text-fg">{contact.phoneUS}</a>}
           <a href={site.linkedin} target="_blank" rel="noreferrer" className="text-sub transition-colors hover:text-fg">LinkedIn</a>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 border-t border-line px-6 pb-10 pt-5 text-[13px] text-muted">
         <span>© {new Date().getFullYear()} {site.name}. All rights reserved.</span>
-        <span className="flex gap-5"><Link to="/privacy" className="hover:text-fg">Privacy policy</Link><Link to="/terms" className="hover:text-fg">Terms</Link></span>
+        <span className="flex gap-5">{!isHidden('/privacy') && <Link to="/privacy" className="hover:text-fg">Privacy policy</Link>}{!isHidden('/terms') && <Link to="/terms" className="hover:text-fg">Terms</Link>}</span>
       </div>
     </footer>
   );

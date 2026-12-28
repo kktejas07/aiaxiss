@@ -10,7 +10,7 @@ The AI AXISS company website with its backend API.
 | Database | PostgreSQL 18, already created in Dockploy as service `ai-axiss-inc-aqjh5g` (database `aiaxiss-db`, user `aiaxiss-user`) | Dockploy (not in this repo) |
 
 See `frontend/README.md` for how the website is organised and the checklist of
-placeholders to fill in before launch (contact details, team, case studies, legal text).
+placeholders to fill in before launch (contact details, case studies, legal text).
 
 The backend still serves the welcome message and check-in endpoints used by the
 `mobile/` app. The website does not call the backend yet; its contact form opens the
