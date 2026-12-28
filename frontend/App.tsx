@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -18,6 +19,16 @@ type Welcome = {
   message: string;
   visits: number;
   source: string;
+};
+
+type Post = {
+  slug: string;
+  title: string;
+  category?: string;
+  summary?: string;
+  source_name?: string;
+  source_url?: string;
+  published_at: string;
 };
 
 const FALLBACK: Welcome = {
@@ -42,6 +53,15 @@ export default function App() {
   const [welcome, setWelcome] = useState<Welcome>(FALLBACK);
   const [loading, setLoading] = useState(true);
   const [checkingIn, setCheckingIn] = useState(false);
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    // News is optional: if the API is unreachable the section simply stays hidden.
+    fetch(`${API_URL}/api/posts?limit=10`)
+      .then((r) => (r.ok ? r.json() : { posts: [] }))
+      .then((data) => setPosts(Array.isArray(data.posts) ? data.posts : []))
+      .catch(() => setPosts([]));
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -105,6 +125,28 @@ export default function App() {
           <Text style={styles.buttonText}>Say hello / Check in</Text>
         )}
       </Pressable>
+
+      {posts.length > 0 && (
+        <View style={styles.news}>
+          <Text style={styles.newsHeading}>Latest HR tech and immigration news</Text>
+          {posts.map((post) => (
+            <View key={post.slug} style={styles.post}>
+              <Text style={styles.postMeta}>
+                {[post.category, new Date(post.published_at).toLocaleDateString()]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </Text>
+              <Text style={styles.postTitle}>{post.title}</Text>
+              {!!post.summary && <Text style={styles.postSummary}>{post.summary}</Text>}
+              {!!post.source_url && (
+                <Pressable onPress={() => Linking.openURL(post.source_url as string)}>
+                  <Text style={styles.postLink}>Read at {post.source_name || 'the source'}</Text>
+                </Pressable>
+              )}
+            </View>
+          ))}
+        </View>
+      )}
 
       <Text style={styles.footer}>AI Axiss Inc - frontend, backend and database demo</Text>
     </ScrollView>
@@ -184,6 +226,18 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
   },
+  news: { width: '100%', maxWidth: 480, marginTop: 40 },
+  newsHeading: { fontSize: 20, fontWeight: '800', color: '#0f172a', marginBottom: 12 },
+  post: {
+    backgroundColor: '#ffffff',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+  },
+  postMeta: { fontSize: 12, color: '#64748b', marginBottom: 4 },
+  postTitle: { fontSize: 16, fontWeight: '700', color: '#0f172a', marginBottom: 6 },
+  postSummary: { fontSize: 14, lineHeight: 21, color: '#475569', marginBottom: 8 },
+  postLink: { fontSize: 14, fontWeight: '600', color: '#0f766e' },
   footer: {
     marginTop: 32,
     fontSize: 13,
