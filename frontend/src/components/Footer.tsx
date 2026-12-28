@@ -22,8 +22,8 @@ export default function Footer() {
         <div className="flex min-w-[180px] flex-1 flex-col gap-2.5 text-sm">
           <span className="text-muted">Get in touch</span>
           <Link to="/contact" className="text-sub transition-colors hover:text-fg">Contact us</Link>
-          <span className="text-sub">{site.email}</span>
-          <span className="text-sub">{site.phoneUS}</span>
+          <a href={`mailto:${site.email}`} className="text-sub transition-colors hover:text-fg">{site.email}</a>
+          <a href={`tel:${site.phoneTel}`} className="text-sub transition-colors hover:text-fg">{site.phone}</a>
           <a href={site.linkedin} target="_blank" rel="noreferrer" className="text-sub transition-colors hover:text-fg">LinkedIn</a>
         </div>
       </div>

@@ -6,6 +6,7 @@ import LazyVideo from '../components/LazyVideo';
 import { Band, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import home from '../data/home.json';
 import { site } from '../site';
+import { useMeta } from '../meta';
 
 const stats: [string, string][] = [['2015', 'Founded'], ['20+', 'Enterprise programs served'], ['2', 'Hubs: Princeton, NJ and Hyderabad'], ['US + India', 'Onshore and offshore delivery']];
 
@@ -108,7 +109,7 @@ function Benefits() {
 }
 
 export default function Home() {
-  useEffect(() => { document.title = 'AI AXISS — AI solutions, engineering and talent'; }, []);
+  useMeta("AI AXISS | AI-powered engineering and talent", "AI AXISS designs and builds AI systems, then puts the engineers in place to run them. AI integration, product development, application support and staffing from Princeton, NJ and Hyderabad.");
   return (
     <>
       <StrandsHero />

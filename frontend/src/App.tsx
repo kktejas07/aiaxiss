@@ -7,7 +7,8 @@ import Capabilities from './pages/Capabilities';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Detail from './pages/Detail';
-import { CaseStudies, Legal, NotFound } from './pages/Misc';
+import { Legal, NotFound } from './pages/Misc';
+import { BlogList, BlogPost } from './pages/Blog';
 import pages from './data/pages.json';
 
 function readTheme() {
@@ -31,7 +32,8 @@ export default function App() {
           <Route path="/capabilities" element={<Capabilities />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/insights" element={<BlogList />} />
+          <Route path="/insights/:slug" element={<BlogPost />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
           {Object.keys(pages).map((slug) => <Route key={slug} path={`/${slug}`} element={<Detail slug={slug} />} />)}

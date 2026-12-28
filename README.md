@@ -4,7 +4,7 @@ The AI AXISS company website with its backend API.
 
 | Piece    | What it is | Where the code lives |
 | -------- | ---------- | -------------------- |
-| Frontend | The company website: React + TypeScript + Tailwind CSS (Vite), 23 pages, dark and light themes. Builds to static files that Dockploy serves with nginx. | `frontend/` |
+| Frontend | The company website: React + TypeScript + Tailwind CSS (Vite), 22 pages plus a blog, dark and light themes. Builds to static files that Dockploy serves with nginx. | `frontend/` |
 | Backend  | Node.js + Express API on port **3000** | `backend/` |
 | Mobile   | The earlier React Native (Expo) welcome app, kept for reference. Not deployed. | `mobile/` |
 | Database | PostgreSQL 18, already created in Dockploy as service `ai-axiss-inc-aqjh5g` (database `aiaxiss-db`, user `aiaxiss-user`) | Dockploy (not in this repo) |
@@ -12,9 +12,9 @@ The AI AXISS company website with its backend API.
 See `frontend/README.md` for how the website is organised and the checklist of
 placeholders to fill in before launch (contact details, team, case studies, legal text).
 
-The backend still serves the welcome message and check-in endpoints used by the
-`mobile/` app. The website does not call the backend yet; its contact form opens the
-visitor's email app until `formEndpoint` is set in `frontend/src/site.ts`.
+The website's contact form posts to the backend (`POST /api/contact`), which stores each
+enquiry in PostgreSQL. The backend also still serves the welcome endpoints used by the
+`mobile/` app.
 
 ## API
 
@@ -23,6 +23,8 @@ visitor's email app until `formEndpoint` is set in `frontend/src/site.ts`.
 | `GET /health` | `{ status, database }` health check |
 | `GET /api/welcome` | Latest welcome message + total check-ins |
 | `POST /api/welcome/visit` | Records a check-in, returns the updated message + count |
+| `POST /api/contact` | Saves a website enquiry (`name`, `email`, `company`, `need`, `message`) in the `enquiries` table |
+| `GET /api/enquiries` | Lists enquiries. Needs `ADMIN_TOKEN` set and sent as `Authorization: Bearer <token>` |
 
 ## Run locally (full stack)
 
@@ -73,8 +75,8 @@ repo (`kktejas07/aiaxiss`, branch `main`) as follows:
 - Build Type: **Dockerfile**
 - Docker Context Path: `frontend`
 - Dockerfile Path: `Dockerfile`
-- Build Args: none needed. If `EXPO_PUBLIC_API_URL` is still set from the welcome app,
-  remove it (it is ignored).
+- Build Args: none needed. The contact form posts to `https://api.aiaxiss.com` by default;
+  set `VITE_API_URL` only if the backend lives elsewhere. `EXPO_PUBLIC_API_URL` is ignored.
 - Domain: add one for the frontend, container port **80**.
 
 ### Deploy order

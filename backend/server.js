@@ -5,13 +5,13 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '50kb' }));
 
 // Simple CORS so the Expo web build (different origin in Dockploy) can call the API.
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
@@ -35,6 +35,15 @@ async function initDb() {
     );
     CREATE TABLE IF NOT EXISTS visits (
       id SERIAL PRIMARY KEY,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    CREATE TABLE IF NOT EXISTS enquiries (
+      id SERIAL PRIMARY KEY,
+      name TEXT NOT NULL,
+      company TEXT,
+      email TEXT NOT NULL,
+      need TEXT,
+      message TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `);
@@ -95,6 +104,66 @@ app.post('/api/welcome/visit', async (req, res) => {
   } catch (err) {
     console.error('POST /api/welcome/visit failed:', err.message);
     res.json(FALLBACK);
+  }
+});
+
+// ---- Website contact form -------------------------------------------------
+// Stores each enquiry from the website in the `enquiries` table.
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+// Very small in-memory limiter: at most 5 enquiries per IP every 10 minutes.
+const recent = new Map();
+function tooMany(ip) {
+  const now = Date.now();
+  const hits = (recent.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  hits.push(now);
+  recent.set(ip, hits);
+  if (recent.size > 5000) recent.clear();
+  return hits.length > 5;
+}
+
+app.post('/api/contact', async (req, res) => {
+  const body = req.body || {};
+  // "website" is a hidden field real visitors never fill in; bots do.
+  if (clean(body.website, 200)) return res.json({ ok: true });
+  const name = clean(body.name, 200);
+  const email = clean(body.email, 320);
+  const company = clean(body.company, 200);
+  const need = clean(body.need, 200);
+  const message = clean(body.message, 5000);
+  if (!name || !EMAIL_RE.test(email)) {
+    return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
+  }
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
+  if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
+  try {
+    await pool.query(
+      'INSERT INTO enquiries (name, company, email, need, message) VALUES ($1, $2, $3, $4, $5)',
+      [name, company || null, email, need || null, message || null]
+    );
+    console.log(`New enquiry from ${email} (${need || 'no topic'})`);
+    res.json({ ok: true });
+  } catch (err) {
+    console.error('POST /api/contact failed:', err.message);
+    res.status(500).json({ ok: false, error: 'Could not save your message.' });
+  }
+});
+
+// Read the enquiries. Only works when ADMIN_TOKEN is set in the environment:
+//   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<backend-domain>/api/enquiries
+app.get('/api/enquiries', async (req, res) => {
+  const token = process.env.ADMIN_TOKEN;
+  if (!token || req.headers.authorization !== `Bearer ${token}`) return res.sendStatus(401);
+  if (!pool || !dbReady) return res.status(503).json({ ok: false });
+  try {
+    const { rows } = await pool.query('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 500');
+    res.json(rows);
+  } catch (err) {
+    console.error('GET /api/enquiries failed:', err.message);
+    res.status(500).json({ ok: false });
   }
 });
 
