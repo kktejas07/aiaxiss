@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
-import CityHero from '../components/CityHero';
-import { Band, Btn, Cards, Eyebrow, H2, Pill, Tiles, Wrap } from '../components/ui';
+import StrandsHero from '../components/StrandsHero';
+import LazyVideo from '../components/LazyVideo';
+import { Band, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import home from '../data/home.json';
 import { site } from '../site';
 
-const stats: [string, string][] = [['2015', 'Group founded'], ['20+', 'Enterprise programs served'], ['2', 'Hubs: Princeton, NJ and Hyderabad'], ['US + India', 'Onshore and offshore delivery']];
+const stats: [string, string][] = [['2015', 'Founded'], ['20+', 'Enterprise programs served'], ['2', 'Hubs: Princeton, NJ and Hyderabad'], ['US + India', 'Onshore and offshore delivery']];
 
 // Counts a number up from zero the first time it scrolls into view. Non-numeric values are shown as they are.
 function CountUp({ value }: { value: string }) {
@@ -41,6 +42,35 @@ const solutions = [
   { to: '/healthcare', t: 'Healthcare', d: 'Patient apps, records tools and assistive AI.' },
 ];
 const bankingTags = ['Payments and cards', 'Digital banking apps', 'AI integration', 'Workforce management', 'Asset management platforms', 'Application support', 'Security and compliance'];
+
+const showcase = [
+  { v: 'mind' as const, k: 'Intelligence', t: 'AI in every engagement', d: 'Assistants, agents and document intelligence built into the work, not bolted on afterwards.', to: '/ai-integration' },
+  { v: 'earth' as const, k: 'Reach', t: 'One team, two continents', d: 'Princeton and Hyderabad working as one group, with overlap in US hours and progress around the clock.', to: '/about' },
+  { v: 'layers' as const, k: 'Platforms', t: 'Data and cloud that hold up', d: 'The foundations AI depends on: cloud architecture, data models and pipelines that stay reliable under load.', to: '/capabilities' },
+];
+
+// Three tall cards, each with a looping MotionSites video behind its text. Always dark, in both themes.
+function Showcase() {
+  return (
+    <section className="mx-auto w-full max-w-[1400px] px-4 pt-20 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1200px] px-2"><Eyebrow>AI-powered</Eyebrow><H2>What an AI-powered partner looks like</H2></div>
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
+        {showcase.map((c, i) => (
+          <Reveal key={c.v} delay={i * 140}>
+            <Link to={c.to} className="force-dark lift group relative isolate flex h-[420px] flex-col justify-end overflow-hidden rounded-2xl border border-line bg-black p-7 text-white sm:h-[520px]">
+              <LazyVideo src={site.videos[c.v]} className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/55 to-transparent" />
+              <span className="mb-3 text-xs uppercase tracking-[0.14em] text-sky">{c.k}</span>
+              <span className="font-display text-[26px] leading-tight">{c.t}</span>
+              <span className="mt-3 text-[15px] text-white/75">{c.d}</span>
+              <span aria-hidden className="mt-4 text-sky">Learn more →</span>
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 function Benefits() {
   const card = 'relative h-[380px] sm:h-[460px] rounded-2xl bg-card2 overflow-hidden';
@@ -81,13 +111,15 @@ export default function Home() {
   useEffect(() => { document.title = 'AI AXISS — AI solutions, engineering and talent'; }, []);
   return (
     <>
-      <CityHero />
+      <StrandsHero />
 
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4">
           {stats.map(([n, l], i) => <Reveal key={l} delay={i * 120}><div className="font-display text-3xl"><CountUp value={n} /></div><div className="text-sm text-muted">{l}</div></Reveal>)}
         </div>
       </section>
+
+      <Showcase />
 
       <section>
         <Wrap className="!pb-4">
@@ -188,7 +220,7 @@ export default function Home() {
       <Band>
         <Wrap>
           <Eyebrow>Built in-house</Eyebrow>
-          <H2>AI products from the AXISS Group</H2>
+          <H2>AI products we build and run</H2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {home.prods.map((p, i) => (
               <Reveal key={p.t} delay={i * 100}>
@@ -199,13 +231,7 @@ export default function Home() {
         </Wrap>
       </Band>
 
-      <section>
-        <Wrap className="flex flex-col items-start gap-6 !py-28">
-          <Reveal><h2 className="max-w-[780px] font-display text-4xl font-medium leading-[1.06] sm:text-5xl md:text-6xl">Have an AI program that needs to move? Let's scope it.</h2></Reveal>
-          <p className="max-w-[560px] text-lg text-sub">Tell us what you are building and where it is stuck. You will hear back from an engineer, not a form letter.</p>
-          <Btn to="/contact">Talk to our team</Btn>
-        </Wrap>
-      </section>
+      <CtaBand title="Have an AI program that needs to move? Let's scope it." />
     </>
   );
 }

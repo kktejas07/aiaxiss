@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom';
-import { site } from '../site';
+import { site, sitemap } from '../site';
 import logoMark from '../assets/logo-mark.png';
 
-const cols = [
-  { title: 'Company', links: [['/about', 'About'], ['/team', 'Team'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/case-studies', 'Case studies']] },
-  { title: 'Services', links: [['/capabilities', 'All capabilities'], ['/ai-integration', 'AI integration'], ['/product-development', 'Product development'], ['/mobile-apps', 'Mobile apps'], ['/application-support', 'Application support'], ['/it-support', 'IT support']] },
-  { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/education', 'Education'], ['/public-sector', 'Public sector']] },
-];
+const cols = sitemap.slice(0, 3);
 
 export default function Footer() {
   return (
@@ -14,7 +10,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap gap-10 px-6 pb-8 pt-16">
         <div className="flex min-w-[240px] flex-[2] flex-col gap-3">
           <span className="flex items-center gap-3 font-display text-xl font-semibold tracking-wide"><img src={logoMark} alt="" width={36} height={36} className="h-9 w-9 rounded-lg" />{site.name}</span>
-          <span className="max-w-xs text-sm text-muted">AI solutions, engineering and talent. Part of the AXISS Group.</span>
+          <span className="max-w-xs text-sm text-muted">AI solutions, engineering and talent.</span>
           <span className="text-sm text-muted">Princeton, NJ · Hyderabad, India</span>
         </div>
         {cols.map((c) => (

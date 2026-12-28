@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import NeuralField from './NeuralField';
+import LazyVideo from './LazyVideo';
+import { site } from '../site';
 
 export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <div className="mb-4 text-[13px] uppercase tracking-[0.18em] text-ac">{children}</div>
@@ -120,8 +122,10 @@ export function PageHero({ eyebrow, h1, intro, cta = 'Talk to our team' }: { eye
 }
 export function CtaBand({ title, btn = 'Talk to our team' }: { title: string; btn?: string }) {
   return (
-    <section className="border-t border-line">
-      <Wrap className="flex flex-col items-start gap-7">
+    <section className="force-dark relative isolate overflow-hidden border-t border-line bg-black text-white">
+      <LazyVideo src={site.videos.ribbon} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-80" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-black/20" />
+      <Wrap className="flex flex-col items-start gap-7 !py-28">
         <Reveal><h2 className="max-w-[760px] font-display text-3xl font-medium leading-[1.08] sm:text-4xl md:text-5xl">{title}</h2></Reveal>
         <div className="flex flex-wrap gap-3"><Btn to="/contact">{btn}</Btn><Pill to="/solutions">All solutions</Pill></div>
       </Wrap>
