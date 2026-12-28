@@ -1,0 +1,1346 @@
+{
+ "banking": {
+  "title": "AI AXISS banking and payments",
+  "eyebrow": "Banking and payments",
+  "h1": [
+   "Banking tech",
+   "built",
+   "for audits"
+  ],
+  "intro": "Our deepest domain. We build, integrate and support banking, card and investment systems where security reviews and uptime are part of every release.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "Screens from the banking work we do",
+    "phones": [
+     {
+      "title": "Accounts",
+      "sub": "Retail banking",
+      "rows": [
+       [
+        "Savings",
+        "Active"
+       ],
+       [
+        "Card payments",
+        "12 this week"
+       ],
+       [
+        "Transfers",
+        "2 pending"
+       ]
+      ],
+      "btn": "Send money"
+     },
+     {
+      "title": "Cards",
+      "sub": "Card controls",
+      "rows": [
+       [
+        "Online payments",
+        "On"
+       ],
+       [
+        "International",
+        "Off"
+       ],
+       [
+        "Limit",
+        "Custom"
+       ]
+      ],
+      "btn": "Freeze card"
+     },
+     {
+      "title": "Portfolio",
+      "sub": "Investments",
+      "rows": [
+       [
+        "Funds",
+        "6"
+       ],
+       [
+        "Statements",
+        "Ready"
+       ],
+       [
+        "Alerts",
+        "2 new"
+       ]
+      ],
+      "btn": "View holdings"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we build",
+    "title": "Banking work, end to end",
+    "items": [
+     {
+      "t": "Digital banking apps",
+      "d": "Mobile and web banking for retail and business customers."
+     },
+     {
+      "t": "Payments and cards",
+      "d": "Payment flows, card controls and merchant tools."
+     },
+     {
+      "t": "AI integration",
+      "d": "Assistants and document intelligence inside banking workflows."
+     },
+     {
+      "t": "Workforce management",
+      "d": "Scheduling and staffing tools for bank operations."
+     },
+     {
+      "t": "Asset management platforms",
+      "d": "Portfolio, reporting and client servicing systems."
+     },
+     {
+      "t": "Application support",
+      "d": "Run and improve the systems that cannot go down."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How we work in regulated environments",
+    "items": [
+     {
+      "t": "Security reviews",
+      "d": "Threat modelling and penetration testing built into delivery."
+     },
+     {
+      "t": "Audit-ready delivery",
+      "d": "Change records, approvals and traceability as we build."
+     },
+     {
+      "t": "Experienced teams",
+      "d": "People who already work inside large banks and payment firms."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "education": {
+  "title": "AI AXISS education technology",
+  "eyebrow": "Education",
+  "h1": [
+   "Campus tech",
+   "students",
+   "really use"
+  ],
+  "intro": "We build platforms for students, alumni and institutions, and we run our own: StudentAlumni.ai comes from the same team.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "Screens for students and campuses",
+    "phones": [
+     {
+      "title": "My campus",
+      "sub": "Student app",
+      "rows": [
+       [
+        "Events",
+        "3 this week"
+       ],
+       [
+        "Mentors",
+        "5 matched"
+       ],
+       [
+        "Clubs",
+        "2 joined"
+       ]
+      ],
+      "btn": "Explore events"
+     },
+     {
+      "title": "Alumni",
+      "sub": "Network",
+      "rows": [
+       [
+        "Batch mates",
+        "120"
+       ],
+       [
+        "Job referrals",
+        "8 open"
+       ],
+       [
+        "Messages",
+        "2 new"
+       ]
+      ],
+      "btn": "Find a mentor"
+     },
+     {
+      "title": "Placements",
+      "sub": "Career cell",
+      "rows": [
+       [
+        "Drives",
+        "4 upcoming"
+       ],
+       [
+        "Applications",
+        "6"
+       ],
+       [
+        "Assessments",
+        "1 due"
+       ]
+      ],
+      "btn": "View drives"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we build",
+    "title": "Software for learning communities",
+    "items": [
+     {
+      "t": "Student engagement",
+      "d": "Events, clubs, communities and campus programs."
+     },
+     {
+      "t": "Alumni networks",
+      "d": "Directories, mentoring and referrals."
+     },
+     {
+      "t": "Placement tools",
+      "d": "Drives, applications and assessments in one flow."
+     },
+     {
+      "t": "Hackathons and programs",
+      "d": "Registration, judging and results for campus events."
+     },
+     {
+      "t": "Institution websites",
+      "d": "Modern sites for colleges and universities."
+     },
+     {
+      "t": "Study abroad journeys",
+      "d": "Guidance and application tracking for students."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "From the AXISS Group",
+    "items": [
+     {
+      "t": "StudentAlumni.ai",
+      "d": "Student and alumni engagement platform."
+     },
+     {
+      "t": "CodeSpectra",
+      "d": "Coding and skills assessment for campus hiring."
+     },
+     {
+      "t": "WeHive",
+      "d": "Visa, study abroad and travel support."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "public-sector": {
+  "title": "AI AXISS public sector",
+  "eyebrow": "Public sector",
+  "h1": [
+   "Public services",
+   "that",
+   "just work"
+  ],
+  "intro": "We support state agencies and regulated programs with engineers who understand process, security and accountability.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "Citizen-facing screens",
+    "phones": [
+     {
+      "title": "Services",
+      "sub": "Citizen portal",
+      "rows": [
+       [
+        "Applications",
+        "2 in progress"
+       ],
+       [
+        "Documents",
+        "Verified"
+       ],
+       [
+        "Payments",
+        "1 due"
+       ]
+      ],
+      "btn": "Start a request"
+     },
+     {
+      "title": "Status",
+      "sub": "Case tracker",
+      "rows": [
+       [
+        "Submitted",
+        "Done"
+       ],
+       [
+        "Under review",
+        "Now"
+       ],
+       [
+        "Decision",
+        "Pending"
+       ]
+      ],
+      "btn": "View details"
+     },
+     {
+      "title": "Appointments",
+      "sub": "Service centre",
+      "rows": [
+       [
+        "Next slot",
+        "Thu 11:00"
+       ],
+       [
+        "Location",
+        "Nearest office"
+       ],
+       [
+        "Reminder",
+        "On"
+       ]
+      ],
+      "btn": "Book a slot"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we do",
+    "title": "Delivery for agencies and their partners",
+    "items": [
+     {
+      "t": "Citizen portals",
+      "d": "Clear, accessible services on web and mobile."
+     },
+     {
+      "t": "Case management",
+      "d": "Workflows that track every request to a decision."
+     },
+     {
+      "t": "Legacy modernization",
+      "d": "Moving older systems to supported platforms."
+     },
+     {
+      "t": "Data and reporting",
+      "d": "Dashboards for programs and oversight."
+     },
+     {
+      "t": "Application support",
+      "d": "Keeping public systems available and current."
+     },
+     {
+      "t": "Staff augmentation",
+      "d": "Engineers placed directly or through prime partners."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "What agencies can expect",
+    "items": [
+     {
+      "t": "Accessibility",
+      "d": "Services designed to work for every resident."
+     },
+     {
+      "t": "Security",
+      "d": "Security testing as part of each release."
+     },
+     {
+      "t": "Accountability",
+      "d": "Named owners, written plans and clear reporting."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "ai-integration": {
+  "title": "AI AXISS AI integration",
+  "eyebrow": "AI integration",
+  "h1": [
+   "AI inside",
+   "the systems",
+   "you run"
+  ],
+  "intro": "We add AI to the applications, data and workflows you already have, so teams get the benefit without replacing what they depend on.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "What we do",
+    "title": "What we integrate",
+    "items": [
+     {
+      "t": "Assistants in your apps",
+      "d": "Chat and copilots inside existing products."
+     },
+     {
+      "t": "Knowledge search",
+      "d": "Answers grounded in your documents and data."
+     },
+     {
+      "t": "Document intelligence",
+      "d": "Extraction, classification and summaries."
+     },
+     {
+      "t": "Workflow automation",
+      "d": "Agents that complete steps across systems."
+     },
+     {
+      "t": "Voice and support",
+      "d": "AI help for service desks and contact centres."
+     },
+     {
+      "t": "Evaluation and guardrails",
+      "d": "Testing, monitoring and human review."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How an integration runs",
+    "items": [
+     {
+      "t": "Assess",
+      "d": "Find where AI helps and where it should not be used."
+     },
+     {
+      "t": "Pilot",
+      "d": "A working pilot on real data in weeks."
+     },
+     {
+      "t": "Scale",
+      "d": "Harden, monitor and roll out to more teams."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "product-development": {
+  "title": "AI AXISS product development",
+  "eyebrow": "Product development",
+  "h1": [
+   "Products",
+   "from idea",
+   "to launch"
+  ],
+  "intro": "A full product team of product managers, designers and engineers that takes an idea through discovery, design, build and launch.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "What we do",
+    "title": "What the product team does",
+    "items": [
+     {
+      "t": "Discovery",
+      "d": "User research, problem framing and a clear scope."
+     },
+     {
+      "t": "UX and UI design",
+      "d": "Flows, prototypes and a design system."
+     },
+     {
+      "t": "MVP build",
+      "d": "The smallest product that proves the idea."
+     },
+     {
+      "t": "Full release",
+      "d": "Web, mobile and backend built for scale."
+     },
+     {
+      "t": "Analytics",
+      "d": "Measure what users do and act on it."
+     },
+     {
+      "t": "Roadmap",
+      "d": "Plan what comes next with evidence."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "Why founders and product leaders use us",
+    "items": [
+     {
+      "t": "We build our own",
+      "d": "Hyra, ApplyLane and CodeSpectra come from this team."
+     },
+     {
+      "t": "One team",
+      "d": "Product, design and engineering working together."
+     },
+     {
+      "t": "Stay after launch",
+      "d": "The same people keep improving the product."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "application-support": {
+  "title": "AI AXISS application support",
+  "eyebrow": "Application support",
+  "h1": [
+   "Applications",
+   "kept",
+   "running"
+  ],
+  "intro": "Support teams that monitor, maintain and improve business-critical applications, with clear ownership of every incident.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "What we do",
+    "title": "What support covers",
+    "items": [
+     {
+      "t": "L2 and L3 support",
+      "d": "Diagnosis and fixes by engineers who know the code."
+     },
+     {
+      "t": "Monitoring",
+      "d": "Alerts and dashboards before users notice."
+     },
+     {
+      "t": "Incident response",
+      "d": "Clear roles, updates and reviews."
+     },
+     {
+      "t": "Enhancements",
+      "d": "Small features and improvements each cycle."
+     },
+     {
+      "t": "Release management",
+      "d": "Planned, tested and reversible releases."
+     },
+     {
+      "t": "Knowledge base",
+      "d": "Runbooks so answers are never in one head."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How we run support",
+    "items": [
+     {
+      "t": "Onboarding",
+      "d": "We learn the system and document it first."
+     },
+     {
+      "t": "Coverage",
+      "d": "US and India teams for extended hours."
+     },
+     {
+      "t": "Reporting",
+      "d": "Regular reports on incidents, fixes and trends."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "it-support": {
+  "title": "AI AXISS IT support",
+  "eyebrow": "IT support",
+  "h1": [
+   "IT support",
+   "people",
+   "can rely on"
+  ],
+  "intro": "Service desk and infrastructure support that keeps employees productive and systems healthy.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "What we do",
+    "title": "What we look after",
+    "items": [
+     {
+      "t": "Service desk",
+      "d": "One place for employees to get help."
+     },
+     {
+      "t": "Cloud operations",
+      "d": "Accounts, costs, backups and uptime."
+     },
+     {
+      "t": "Access and identity",
+      "d": "Joiners, movers, leavers and permissions."
+     },
+     {
+      "t": "Devices",
+      "d": "Laptops and phones set up and kept secure."
+     },
+     {
+      "t": "Network and security",
+      "d": "Patching, monitoring and response."
+     },
+     {
+      "t": "Vendor coordination",
+      "d": "We deal with suppliers so you do not have to."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How it works",
+    "items": [
+     {
+      "t": "Take over",
+      "d": "Inventory, access and documentation in the first weeks."
+     },
+     {
+      "t": "Run",
+      "d": "Daily support with agreed response times."
+     },
+     {
+      "t": "Improve",
+      "d": "Remove recurring problems at the source."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "solutions": {
+  "title": "AI AXISS solutions",
+  "eyebrow": "Solutions",
+  "h1": [
+   "Everything",
+   "we",
+   "build and run"
+  ],
+  "intro": "Browse by service or by domain. Each page shows what we build, sample screens and how we work.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "By service",
+    "title": "Services",
+    "items": [
+     {
+      "t": "AI integration",
+      "d": "AI inside the systems you already run.",
+      "to": "/ai-integration"
+     },
+     {
+      "t": "Product development",
+      "d": "A product team from idea to launch.",
+      "to": "/product-development"
+     },
+     {
+      "t": "Mobile apps",
+      "d": "iOS and Android apps, design to store release.",
+      "to": "/mobile-apps"
+     },
+     {
+      "t": "Application support",
+      "d": "Business-critical applications kept running.",
+      "to": "/application-support"
+     },
+     {
+      "t": "IT support",
+      "d": "Service desk and infrastructure support.",
+      "to": "/it-support"
+     },
+     {
+      "t": "All capabilities",
+      "d": "Consulting, staffing, cloud, data and more.",
+      "to": "/capabilities"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "By domain",
+    "title": "Domains",
+    "items": [
+     {
+      "t": "Banking and payments",
+      "d": "Banking, card and investment systems.",
+      "to": "/banking"
+     },
+     {
+      "t": "HR tech",
+      "d": "Hiring and HR platforms.",
+      "to": "/hr-tech"
+     },
+     {
+      "t": "Healthcare",
+      "d": "Patient apps, records and assistive AI.",
+      "to": "/healthcare"
+     },
+     {
+      "t": "Education",
+      "d": "Student, alumni and campus platforms.",
+      "to": "/education"
+     },
+     {
+      "t": "Public sector",
+      "d": "Services for agencies and their partners.",
+      "to": "/public-sector"
+     }
+    ]
+   }
+  ],
+  "cta": "Not sure where to start? Tell us the problem.",
+  "ctaBtn": "Talk to our team"
+ },
+ "careers": {
+  "title": "AI AXISS careers",
+  "eyebrow": "Careers",
+  "h1": [
+   "Build",
+   "real",
+   "things with us"
+  ],
+  "intro": "Work on enterprise programs and on our own AI products, from Princeton or Hyderabad.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "Why join",
+    "title": "What working here is like",
+    "items": [
+     {
+      "t": "Real projects",
+      "d": "Client programs and products that people use."
+     },
+     {
+      "t": "Learn by building",
+      "d": "Mentoring from senior engineers on live work."
+     },
+     {
+      "t": "Two hubs",
+      "d": "Teams in the US and India working as one."
+     },
+     {
+      "t": "Internships",
+      "d": "Structured programs for students and graduates."
+     },
+     {
+      "t": "Many paths",
+      "d": "Engineering, design, product, QA, support and sales."
+     },
+     {
+      "t": "Growth",
+      "d": "Move across products and domains as you grow."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "Open roles",
+    "items": [
+     {
+      "t": "[ROLE TITLE]",
+      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+     },
+     {
+      "t": "[ROLE TITLE]",
+      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+     },
+     {
+      "t": "[ROLE TITLE]",
+      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+     }
+    ]
+   }
+  ],
+  "cta": "Do not see your role? Send us your profile.",
+  "ctaBtn": "Apply now"
+ },
+ "consultants": {
+  "title": "AI AXISS for consultants",
+  "eyebrow": "For consultants",
+  "h1": [
+   "Your next",
+   "project",
+   "starts here"
+  ],
+  "intro": "For engineers and specialists looking for contract and full-time roles with enterprise clients in the US and India.",
+  "sections": [
+   {
+    "type": "tiles",
+    "label": "How it works",
+    "title": "From profile to project",
+    "items": [
+     {
+      "t": "Share your profile",
+      "d": "Tell us your skills, experience and availability."
+     },
+     {
+      "t": "Skills assessment",
+      "d": "A fair, practical assessment of what you can do."
+     },
+     {
+      "t": "Matching",
+      "d": "We match you to roles that fit, not just keywords."
+     },
+     {
+      "t": "Interview support",
+      "d": "Preparation and feedback at every stage."
+     },
+     {
+      "t": "Onboarding",
+      "d": "Paperwork and first-week setup handled with you."
+     },
+     {
+      "t": "Ongoing support",
+      "d": "A named contact for the length of your project."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "Roles we place",
+    "items": [
+     {
+      "t": "Engineering",
+      "d": "AI and ML, backend, mobile, web, cloud and data."
+     },
+     {
+      "t": "Quality and support",
+      "d": "QA, application support and IT support."
+     },
+     {
+      "t": "Product and design",
+      "d": "Product managers, analysts and UX designers."
+     }
+    ]
+   }
+  ],
+  "cta": "Ready for your next project? Send us your profile.",
+  "ctaBtn": "Submit profile"
+ },
+ "insights": {
+  "title": "AI AXISS insights",
+  "eyebrow": "Insights",
+  "h1": [
+   "Notes",
+   "from the",
+   "build"
+  ],
+  "intro": "Practical writing from our engineers and product teams on AI, delivery and hiring.",
+  "sections": [
+   {
+    "type": "slots",
+    "title": "Latest articles",
+    "ratio": "16 / 10",
+    "items": [
+     {
+      "label": "Article image",
+      "t": "[ARTICLE TITLE]",
+      "d": "[CATEGORY] \u00b7 [DATE]"
+     },
+     {
+      "label": "Article image",
+      "t": "[ARTICLE TITLE]",
+      "d": "[CATEGORY] \u00b7 [DATE]"
+     },
+     {
+      "label": "Article image",
+      "t": "[ARTICLE TITLE]",
+      "d": "[CATEGORY] \u00b7 [DATE]"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "Topics",
+    "title": "What we write about",
+    "items": [
+     {
+      "t": "AI in production",
+      "d": "What it takes to run AI systems reliably."
+     },
+     {
+      "t": "Product and design",
+      "d": "Lessons from building our own products."
+     },
+     {
+      "t": "Hiring and assessment",
+      "d": "How to find people who can do the work."
+     }
+    ]
+   }
+  ],
+  "cta": "Want these in your inbox? Subscribe to our updates.",
+  "ctaBtn": "Subscribe"
+ },
+ "team": {
+  "title": "AI AXISS team",
+  "eyebrow": "Team",
+  "h1": [
+   "The people",
+   "behind",
+   "the work"
+  ],
+  "intro": "A leadership team across the US and India with backgrounds in engineering, design, security and delivery.",
+  "sections": [
+   {
+    "type": "slots",
+    "title": "Leadership",
+    "ratio": "4 / 5",
+    "items": [
+     {
+      "label": "Photo",
+      "t": "Krishna Chintakayala",
+      "d": "Founder"
+     },
+     {
+      "label": "Photo",
+      "t": "[NAME]",
+      "d": "[ROLE]"
+     },
+     {
+      "label": "Photo",
+      "t": "[NAME]",
+      "d": "[ROLE]"
+     },
+     {
+      "label": "Photo",
+      "t": "[NAME]",
+      "d": "[ROLE]"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "Teams",
+    "title": "How we are organised",
+    "items": [
+     {
+      "t": "Product and design",
+      "d": "Product managers and designers."
+     },
+     {
+      "t": "Engineering",
+      "d": "AI, web, mobile, backend, cloud and data."
+     },
+     {
+      "t": "Delivery and support",
+      "d": "Application support, IT support and QA."
+     },
+     {
+      "t": "Talent",
+      "d": "Recruiters and assessment specialists."
+     },
+     {
+      "t": "Client partners",
+      "d": "Account owners in the US and India."
+     },
+     {
+      "t": "Operations",
+      "d": "Finance, HR and compliance."
+     }
+    ]
+   }
+  ],
+  "cta": "Want to work with this team?",
+  "ctaBtn": "Talk to our team"
+ },
+ "mobile-apps": {
+  "title": "AI AXISS mobile app development",
+  "eyebrow": "Mobile app development",
+  "h1": [
+   "Mobile apps",
+   "people",
+   "keep using"
+  ],
+  "intro": "We design and build iOS and Android apps, from the first screen sketch to the app store release, and we stay on to support them.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "Screens across the domains we work in",
+    "phones": [
+     {
+      "title": "Accounts",
+      "sub": "Banking app",
+      "rows": [
+       [
+        "Savings",
+        "Active"
+       ],
+       [
+        "Card payments",
+        "12 this week"
+       ],
+       [
+        "Transfers",
+        "2 pending"
+       ]
+      ],
+      "btn": "Send money"
+     },
+     {
+      "title": "My team",
+      "sub": "HR app",
+      "rows": [
+       [
+        "Leave requests",
+        "3 new"
+       ],
+       [
+        "Open roles",
+        "5"
+       ],
+       [
+        "Interviews today",
+        "2"
+       ]
+      ],
+      "btn": "Review requests"
+     },
+     {
+      "title": "My care",
+      "sub": "Health app",
+      "rows": [
+       [
+        "Next appointment",
+        "Tue 10:30"
+       ],
+       [
+        "Reports",
+        "2 new"
+       ],
+       [
+        "Reminders",
+        "On"
+       ]
+      ],
+      "btn": "Book a visit"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we build",
+    "title": "Everything a mobile product needs",
+    "items": [
+     {
+      "t": "iOS and Android apps",
+      "d": "Native and cross-platform apps for phones and tablets."
+     },
+     {
+      "t": "React Native",
+      "d": "One codebase for both platforms when speed matters."
+     },
+     {
+      "t": "Native Android",
+      "d": "Kotlin and Java builds for performance-critical apps."
+     },
+     {
+      "t": "UX and UI design",
+      "d": "Flows, screens and prototypes designed before code."
+     },
+     {
+      "t": "Backend and APIs",
+      "d": "The services, data and integrations behind the app."
+     },
+     {
+      "t": "Release and support",
+      "d": "App store submission, monitoring and updates."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How a mobile build runs",
+    "items": [
+     {
+      "t": "Design first",
+      "d": "Clickable prototypes so you see the app before it is built."
+     },
+     {
+      "t": "Short build cycles",
+      "d": "A working build on your phone at the end of every cycle."
+     },
+     {
+      "t": "Launch and beyond",
+      "d": "Store release, analytics and a team that keeps improving it."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "hr-tech": {
+  "title": "AI AXISS HR tech",
+  "eyebrow": "HR technology",
+  "h1": [
+   "HR tech built",
+   "around",
+   "people"
+  ],
+  "intro": "We build hiring and HR platforms, and we run our own: Hyra, ApplyLane and CodeSpectra come from the same team.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "HR screens for web and mobile",
+    "phones": [
+     {
+      "title": "Candidates",
+      "sub": "Applicant tracking",
+      "rows": [
+       [
+        "New applicants",
+        "18"
+       ],
+       [
+        "Shortlisted",
+        "6"
+       ],
+       [
+        "Interviews",
+        "4 this week"
+       ]
+      ],
+      "btn": "Open pipeline"
+     },
+     {
+      "title": "Employee",
+      "sub": "HRMS profile",
+      "rows": [
+       [
+        "Leave balance",
+        "12 days"
+       ],
+       [
+        "Attendance",
+        "On time"
+       ],
+       [
+        "Documents",
+        "Complete"
+       ]
+      ],
+      "btn": "Apply for leave"
+     },
+     {
+      "title": "Assessment",
+      "sub": "Coding test",
+      "rows": [
+       [
+        "Questions",
+        "5"
+       ],
+       [
+        "Time limit",
+        "60 min"
+       ],
+       [
+        "Auto scoring",
+        "On"
+       ]
+      ],
+      "btn": "Start test"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we build",
+    "title": "What we build for HR teams",
+    "items": [
+     {
+      "t": "Applicant tracking",
+      "d": "Job posts, pipelines, interviews and offers in one place."
+     },
+     {
+      "t": "HRMS core",
+      "d": "Employee records, attendance, leave and documents."
+     },
+     {
+      "t": "AI screening",
+      "d": "Resume parsing and matching that recruiters can review."
+     },
+     {
+      "t": "Onboarding",
+      "d": "Checklists, documents and first-week plans."
+     },
+     {
+      "t": "Technical assessment",
+      "d": "Coding and question-based tests with scoring."
+     },
+     {
+      "t": "Employee mobile apps",
+      "d": "Self-service for leave, attendance and payslips."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "Our own HR products",
+    "items": [
+     {
+      "t": "Hyra",
+      "d": "An AI-first HRMS and applicant tracking system."
+     },
+     {
+      "t": "ApplyLane",
+      "d": "Job search and sponsorship help, with the AI agent Otto."
+     },
+     {
+      "t": "CodeSpectra",
+      "d": "Technical assessment for coding and question-based screening."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ },
+ "healthcare": {
+  "title": "AI AXISS healthcare software",
+  "eyebrow": "Healthcare",
+  "h1": [
+   "Healthcare software",
+   "built",
+   "with care"
+  ],
+  "intro": "We build patient apps, records tools and AI features for healthcare teams, designed around privacy, consent and clinical review.",
+  "sections": [
+   {
+    "type": "phones",
+    "title": "Patient-facing screens",
+    "phones": [
+     {
+      "title": "Appointments",
+      "sub": "Patient app",
+      "rows": [
+       [
+        "Upcoming",
+        "Tue 10:30"
+       ],
+       [
+        "Doctor",
+        "General physician"
+       ],
+       [
+        "Mode",
+        "In person"
+       ]
+      ],
+      "btn": "Book a visit"
+     },
+     {
+      "title": "Records",
+      "sub": "Health locker",
+      "rows": [
+       [
+        "Lab reports",
+        "4"
+       ],
+       [
+        "Prescriptions",
+        "2"
+       ],
+       [
+        "Shared with",
+        "1 doctor"
+       ]
+      ],
+      "btn": "Upload a report"
+     },
+     {
+      "title": "Reminders",
+      "sub": "Care plan",
+      "rows": [
+       [
+        "Morning",
+        "Done"
+       ],
+       [
+        "Evening",
+        "Due 8:00"
+       ],
+       [
+        "Follow-up",
+        "In 2 weeks"
+       ]
+      ],
+      "btn": "View plan"
+     }
+    ]
+   },
+   {
+    "type": "tiles",
+    "label": "What we build",
+    "title": "What we build for healthcare",
+    "items": [
+     {
+      "t": "Patient mobile apps",
+      "d": "Booking, reminders and results in one simple app."
+     },
+     {
+      "t": "Health records",
+      "d": "Secure document storage that patients control and share."
+     },
+     {
+      "t": "Appointments and telehealth",
+      "d": "Scheduling, queues and video visit flows."
+     },
+     {
+      "t": "AI report summaries",
+      "d": "Assistive summaries that a clinician reviews before use."
+     },
+     {
+      "t": "Wellness and benefits",
+      "d": "Wallets, coupons and programs for members and students."
+     },
+     {
+      "t": "System integration",
+      "d": "Connections to the hospital and lab systems you already run."
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "How we handle health data",
+    "items": [
+     {
+      "t": "Privacy by design",
+      "d": "Access controls, consent and audit trails from the first sprint."
+     },
+     {
+      "t": "Security testing",
+      "d": "Penetration testing is part of delivery, not an afterthought."
+     },
+     {
+      "t": "Clinicians in the loop",
+      "d": "AI features assist people. They do not replace clinical judgment."
+     }
+    ]
+   }
+  ],
+  "cta": "Have something like this in mind? Let's scope it.",
+  "ctaBtn": "Talk to our team"
+ }
+}

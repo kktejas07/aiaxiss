@@ -1,0 +1,163 @@
+{
+ "caps": [
+  {
+   "n": "01",
+   "t": "AI solutions and integration",
+   "d": "Assistants, agents and AI features integrated into the systems you already run."
+  },
+  {
+   "n": "02",
+   "t": "Product development",
+   "d": "A product team that takes an idea from discovery to launch and beyond."
+  },
+  {
+   "n": "03",
+   "t": "Software engineering",
+   "d": "Web, mobile and backend delivery, from first build to modernization."
+  },
+  {
+   "n": "04",
+   "t": "IT consulting",
+   "d": "Clear advice on architecture, AI readiness and technology choices."
+  },
+  {
+   "n": "05",
+   "t": "Application support",
+   "d": "Teams that keep business-critical applications running and improving."
+  },
+  {
+   "n": "06",
+   "t": "IT support",
+   "d": "Day-to-day support for the people and systems behind your business."
+  },
+  {
+   "n": "07",
+   "t": "AI and tech staffing",
+   "d": "Vetted engineers placed onshore or offshore, on contract or full time."
+  },
+  {
+   "n": "08",
+   "t": "Cloud and data",
+   "d": "AWS platforms, data models and pipelines that AI workloads can rely on."
+  },
+  {
+   "n": "09",
+   "t": "Technical assessment",
+   "d": "Coding and skills assessment that shows who can really do the work."
+  }
+ ],
+ "why": [
+  {
+   "t": "Builders first",
+   "d": "The group ships its own AI products. The same engineering habits go into client work."
+  },
+  {
+   "t": "Enterprise-ready",
+   "d": "Our people work inside large banks, technology firms and state agencies every day."
+  },
+  {
+   "t": "Onshore and offshore",
+   "d": "A US presence in Princeton and a delivery hub in Hyderabad, run as one team."
+  },
+  {
+   "t": "Security in the room",
+   "d": "Security practice is part of delivery, not a review added at the end."
+  },
+  {
+   "t": "Vetted, not just sourced",
+   "d": "Candidates are assessed on real tasks before you see a profile."
+  },
+  {
+   "t": "One accountable partner",
+   "d": "Strategy, build and staffing from a single team with a single owner."
+  }
+ ],
+ "inds": [
+  {
+   "t": "Banking and financial services",
+   "d": "Banking, payments, cards, asset management"
+  },
+  {
+   "t": "Technology",
+   "d": "Product engineering, platforms, consulting partners"
+  },
+  {
+   "t": "Telecom and media",
+   "d": "Consumer platforms at national scale"
+  },
+  {
+   "t": "Public sector",
+   "d": "State agencies and regulated programs"
+  },
+  {
+   "t": "Industrial and manufacturing",
+   "d": "Equipment, manufacturing and field systems"
+  },
+  {
+   "t": "Healthcare",
+   "d": "Patient apps, records and assistive AI"
+  },
+  {
+   "t": "Education",
+   "d": "Student, alumni and campus platforms"
+  },
+  {
+   "t": "HR and staffing",
+   "d": "Hiring, HRMS and workforce platforms"
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "t": "Understand",
+   "d": "Goals, constraints and what already exists."
+  },
+  {
+   "n": "02",
+   "t": "Scope",
+   "d": "A written plan with outcomes and owners."
+  },
+  {
+   "n": "03",
+   "t": "Assemble",
+   "d": "The right engineers, assessed and briefed."
+  },
+  {
+   "n": "04",
+   "t": "Build",
+   "d": "Short cycles with working software each time."
+  },
+  {
+   "n": "05",
+   "t": "Launch",
+   "d": "Production rollout with your controls in place."
+  },
+  {
+   "n": "06",
+   "t": "Support",
+   "d": "Monitoring, tuning and a team that stays."
+  }
+ ],
+ "prods": [
+  {
+   "k": "HR and hiring",
+   "t": "Hyra",
+   "d": "An AI-first HRMS and applicant tracking system."
+  },
+  {
+   "k": "Job search",
+   "t": "ApplyLane",
+   "d": "Job search and sponsorship help, with the AI agent Otto."
+  },
+  {
+   "k": "Assessment",
+   "t": "CodeSpectra",
+   "d": "Technical assessment for coding and question-based screening."
+  },
+  {
+   "k": "Knowledge",
+   "t": "AXISS Cortex",
+   "d": "A horizontal knowledge and AI platform."
+  }
+ ]
+}
