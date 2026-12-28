@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react';
+import { Band, CtaBand, Eyebrow, H2, PageHero, Wrap } from '../components/ui';
+
+// The posts API lives on the backend (api.aiaxiss.com). Override with VITE_API_URL when building.
+const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) ?? 'https://api.aiaxiss.com').replace(/\/$/, '');
+
+type Post = {
+  slug: string;
+  title: string;
+  category?: string;
+  summary?: string;
+  source_name?: string;
+  source_url?: string;
+  published_at: string;
+};
+
+export default function News() {
+  const [posts, setPosts] = useState<Post[] | null>(null);
+  useEffect(() => { document.title = 'AI AXISS news: HR tech and immigration'; }, []);
+  useEffect(() => {
+    fetch(`${API_URL}/api/posts?limit=50`)
+      .then((r) => (r.ok ? r.json() : { posts: [] }))
+      .then((d) => setPosts(Array.isArray(d.posts) ? d.posts : []))
+      .catch(() => setPosts([]));
+  }, []);
+  return (
+    <>
+      <PageHero eyebrow="News" h1={['HR tech', 'and', 'immigration']} intro="Short summaries of what is changing in HR technology and US immigration, each linked to its original source." />
+      <Band>
+        <Wrap>
+          <Eyebrow>Latest</Eyebrow><H2>This week's updates</H2>
+          {posts === null && <p className="text-muted">Loading…</p>}
+          {posts !== null && posts.length === 0 && <p className="text-muted">No updates yet. Check back soon.</p>}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {(posts ?? []).map((p) => (
+              <article key={p.slug} className="lift flex flex-col gap-3 rounded-2xl border border-line bg-card px-7 py-8">
+                <span className="text-xs uppercase tracking-[0.14em] text-ac">
+                  {[p.category, new Date(p.published_at).toLocaleDateString()].filter(Boolean).join(' · ')}
+                </span>
+                <h3 className="font-display text-2xl">{p.title}</h3>
+                {p.summary && <p className="text-[15px] text-muted">{p.summary}</p>}
+                {p.source_url && (
+                  <a href={p.source_url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-ac">
+                    Read at {p.source_name || 'the source'}
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </Wrap>
+      </Band>
+      <CtaBand title="Need help with HR tech or immigration compliance?" />
+    </>
+  );
+}
