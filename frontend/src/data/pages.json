@@ -755,24 +755,24 @@
    },
    {
     "type": "cards",
-    "title": "Open roles",
+    "title": "Roles we hire for",
     "items": [
      {
-      "t": "[ROLE TITLE]",
-      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+      "t": "Engineering",
+      "d": "AI and ML, backend, mobile, web, cloud and data roles in both hubs."
      },
      {
-      "t": "[ROLE TITLE]",
-      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+      "t": "Quality and support",
+      "d": "QA, application support and IT support engineers."
      },
      {
-      "t": "[ROLE TITLE]",
-      "d": "[LOCATION] \u00b7 [FULL TIME OR CONTRACT]"
+      "t": "Internships",
+      "d": "Structured programs for students and recent graduates."
      }
     ]
    }
   ],
-  "cta": "Do not see your role? Send us your profile.",
+  "cta": "Send your profile to hr@aiaxiss.com, or use the contact form.",
   "ctaBtn": "Apply now"
  },
  "consultants": {
@@ -835,63 +835,8 @@
     ]
    }
   ],
-  "cta": "Ready for your next project? Send us your profile.",
+  "cta": "Ready for your next project? Send your profile to hr@aiaxiss.com.",
   "ctaBtn": "Submit profile"
- },
- "insights": {
-  "title": "AI AXISS insights",
-  "eyebrow": "Insights",
-  "h1": [
-   "Notes",
-   "from the",
-   "build"
-  ],
-  "intro": "Practical writing from our engineers and product teams on AI, delivery and hiring.",
-  "sections": [
-   {
-    "type": "slots",
-    "title": "Latest articles",
-    "ratio": "16 / 10",
-    "items": [
-     {
-      "label": "Article image",
-      "t": "[ARTICLE TITLE]",
-      "d": "[CATEGORY] \u00b7 [DATE]"
-     },
-     {
-      "label": "Article image",
-      "t": "[ARTICLE TITLE]",
-      "d": "[CATEGORY] \u00b7 [DATE]"
-     },
-     {
-      "label": "Article image",
-      "t": "[ARTICLE TITLE]",
-      "d": "[CATEGORY] \u00b7 [DATE]"
-     }
-    ]
-   },
-   {
-    "type": "tiles",
-    "label": "Topics",
-    "title": "What we write about",
-    "items": [
-     {
-      "t": "AI in production",
-      "d": "What it takes to run AI systems reliably."
-     },
-     {
-      "t": "Product and design",
-      "d": "Lessons from building our own products."
-     },
-     {
-      "t": "Hiring and assessment",
-      "d": "How to find people who can do the work."
-     }
-    ]
-   }
-  ],
-  "cta": "Want these in your inbox? Subscribe to our updates.",
-  "ctaBtn": "Subscribe"
  },
  "mobile-apps": {
   "title": "AI AXISS mobile app development",

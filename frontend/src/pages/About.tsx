@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
 import Reveal from '../components/Reveal';
 import { Band, CtaBand, Eyebrow, H2, PageHero, Wrap } from '../components/ui';
 import { site } from '../site';
-import { contact } from '../content';
+import { useMeta } from '../meta';
 
 const principles = [
   ['Ship, then talk', 'Working software is the status report.'], ['Say what is true', 'Clients hear about risks early and in plain words.'],
@@ -10,13 +9,12 @@ const principles = [
 ];
 
 export default function About() {
-  useEffect(() => { document.title = 'About AI AXISS'; }, []);
+  useMeta("About | AI AXISS", "AI AXISS builds AI systems and the teams that run them, with hubs in Princeton, NJ and Hyderabad. Founded in 2015.");
   return (
     <>
       <PageHero eyebrow="About" h1={['A group of builders,', 'working', 'across two continents']} intro="AI AXISS builds AI systems and the teams that run them. We started in 2015 and have grown into a company of products and services that share one engineering culture." />
       <Band>
         <Wrap className="flex flex-wrap items-center gap-14">
-          {site.founderPhoto && <img src={site.founderPhoto} alt="Krishna Chintakayala" className="aspect-[4/5] w-full min-w-[280px] max-w-[440px] flex-1 rounded-[20px] border border-line2 object-cover" />}
           <div className="flex min-w-[300px] flex-[2] flex-col gap-4">
             <Eyebrow>Founder</Eyebrow>
             <Reveal><h2 className="font-display text-3xl font-medium leading-[1.1] md:text-[46px]">Krishna Chintakayala</h2></Reveal>
@@ -39,8 +37,8 @@ export default function About() {
       </Band>
       <section>
         <Wrap className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {[['United States', 'Princeton, NJ', contact.addressUS], ['India', 'Hyderabad', contact.addressIN]].map(([k, city, addr]) => (
-            <div key={k} className="rounded-[20px] border border-line bg-card px-8 py-10"><div className="mb-3 text-[13px] uppercase tracking-[0.14em] text-muted">{k}</div><div className="mb-2 font-display text-[32px]">{city}</div>{addr && <div className="text-muted">{addr}</div>}</div>
+          {[['United States', 'Princeton, NJ', 'Client partners and onshore delivery'], ['India', 'Hyderabad', 'Engineering and delivery hub']].map(([k, city, addr]) => (
+            <div key={k} className="rounded-[20px] border border-line bg-card px-8 py-10"><div className="mb-3 text-[13px] uppercase tracking-[0.14em] text-muted">{k}</div><div className="mb-2 font-display text-[32px]">{city}</div><div className="text-muted">{addr}</div></div>
           ))}
         </Wrap>
       </section>

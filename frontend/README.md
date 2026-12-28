@@ -1,6 +1,6 @@
 # AI AXISS website
 
-React + TypeScript + Tailwind CSS (Vite). 23 pages, dark and light themes, and an animated light-strand hero.
+React + TypeScript + Tailwind CSS (Vite). 22 pages plus a blog, dark and light themes, and an animated light-strand hero.
 
 ## Run it
 
@@ -12,18 +12,28 @@ npm run build    # production files in dist/
 
 ## Before going live
 
-1. **`src/site.ts`** – fill in every `[PLACEHOLDER]`: email, phones, WhatsApp, addresses. Each one stays hidden from visitors until it is filled in (`src/content.ts` does this). Set `calendarUrl` for a "Book a call" link and `formEndpoint` for the contact form (without it the form opens the visitor's email app; with no email either, the Contact page points to LinkedIn).
-2. **Client names** – `site.clients` is shown publicly on the Home page. Keep only names you have permission to use.
-3. **Placeholders in content** – Careers roles and Insights articles (`src/data/pages.json`), case studies and testimonials (`src/data/case-studies.json`), privacy policy and terms (`src/data/legal.json`, text from your lawyer). Insights, Case studies, Privacy and Terms are hidden from the menu and show "page not found" until they have real content; they appear by themselves once filled in. Add more entries by copying the first one.
-4. **Photos** – put the founder photo in `public/` and set `founderPhoto` in `src/site.ts`. For an article picture add `"img": "/file.jpg"` to the article in `pages.json`.
-5. **Videos** – the hero background is drawn in code, so it needs no video. The looping videos (Key benefits orb, the three showcase cards on Home and the closing band on every page) load from MotionSites' servers (URLs in `src/site.ts`). Download them into `public/assets/` and point `site.ts` at the local copies so the site does not depend on those links. Check your MotionSites licence covers production use.
-6. **Copy review** – service descriptions, healthcare, banking and public-sector statements are drafts. Remove anything you cannot back up.
+1. **Client names** – `site.clients` in `src/site.ts` is shown publicly on the Home page. Keep only names you have permission to use.
+2. **Legal text** – the Privacy policy and Terms (`src/pages/Misc.tsx`) are plain-language drafts. Have legal counsel review them.
+3. **Copy review** – service descriptions and the healthcare, banking and public-sector statements are drafts. Remove anything you cannot back up.
+4. **Videos** – the looping videos load from MotionSites' servers (URLs in `src/site.ts`). Download them into `public/assets/` and point `site.ts` at the local copies so the site does not depend on those links.
+5. **Book a call** – set `calendarUrl` in `src/site.ts` to show a booking link on the Contact page.
+
+## Contact form
+
+The form posts JSON to `${VITE_API_URL}/api/contact` (default `https://api.aiaxiss.com`), which the
+backend saves in the `enquiries` table. If the backend cannot be reached, the visitor is told to
+email `hr@aiaxiss.com`. To read enquiries, set `ADMIN_TOKEN` on the backend and call
+`GET /api/enquiries` with `Authorization: Bearer <token>`.
+
+## Blog
+
+Insights articles live in `src/data/posts.ts`. Add an entry at the top of the list to publish a new
+post, and add its address to `public/sitemap.xml`.
 
 ## Where things are
 
-- `src/data/home.json`, `capabilities.json`, `pages.json` – page content (edit text here)
-- `src/content.ts` – decides what is ready to show
-- `src/pages/` – Home, Capabilities, About, Contact, Detail (all solution/service/people pages), Misc (case studies, legal, 404)
+- `src/data/home.json`, `capabilities.json`, `pages.json`, `posts.ts` – page and blog content (edit text here)
+- `src/pages/` – Home, Capabilities, About, Contact, Detail (all solution/service/people pages), Blog (Insights list and articles), Misc (legal, 404)
 - `src/components/` – Navbar (fixed top bar, mobile menu, theme switch, scroll progress), StrandsHero (the Home hero with animated light strands), NeuralField (animated network background), Reveal, Footer, shared UI
 - `src/index.css` – theme colors for dark and light
 

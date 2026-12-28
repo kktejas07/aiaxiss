@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import { Band, Cards, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import data from '../data/capabilities.json';
+import { useMeta } from '../meta';
 
 const models = [
   { t: 'Project delivery', d: 'We own the outcome: a scoped build with milestones, a fixed team and a handover plan.' },
@@ -17,7 +18,7 @@ const reasons = [
 
 export default function Capabilities() {
   const [sel, setSel] = useState(0);
-  useEffect(() => { document.title = 'AI AXISS capabilities'; }, []);
+  useMeta("Capabilities | AI AXISS", "AI solutions and integration, product development, software engineering, IT consulting, application and IT support, staffing, cloud, data and technical assessment.");
   const cur = data.caps[sel];
   return (
     <>

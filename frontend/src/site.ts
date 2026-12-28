@@ -1,19 +1,15 @@
-// Anything in [SQUARE BRACKETS] is a placeholder. Visitors never see one: it stays hidden until you fill it in (see content.ts).
+const apiBase = (import.meta.env.VITE_API_URL ?? 'https://api.aiaxiss.com').replace(/\/$/, '');
+
 export const site = {
   name: 'AI AXISS',
-  wordmark: '(AI_AXISS)',
-  email: '[YOUR EMAIL]',
-  phoneUS: '[YOUR US PHONE]',
-  phoneIN: '[YOUR INDIA PHONE]',
-  whatsapp: '[YOUR WHATSAPP NUMBER]',
-  calendarUrl: '', // e.g. https://cal.com/your-name — shown as "Book a call" when set
-  addressUS: '[YOUR US ADDRESS]',
-  addressIN: '[YOUR INDIA ADDRESS]',
-  founderPhoto: '', // e.g. /founder.jpg in public/ — shown on About when set
+  url: 'https://aiaxiss.com',
+  email: 'hr@aiaxiss.com',
+  phone: '+1 609-434-9913',
+  phoneTel: '+16094349913',
+  calendarUrl: '', // e.g. https://cal.com/your-name — shown as "Book a call" on the Contact page when set
   linkedin: 'https://www.linkedin.com/in/krishna-chintakayala',
-  // POST endpoint for the contact form (Formspree, your own API, etc.). When empty the form opens the visitor's email app, addressed to `email`.
-  // With neither set, the Contact page points to LinkedIn instead of showing a form that cannot deliver.
-  formEndpoint: '',
+  // The contact form posts here (the Express backend in ../backend). Override the API address with VITE_API_URL at build time.
+  formEndpoint: `${apiBase}/api/contact`,
   // Looping videos from MotionSites. Download them into public/assets/ before launch and point these at the local copies.
   orbVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260421_072701_f6a01abb-eb30-4559-9d6e-774362defbc3.mp4',
   videos: {
@@ -30,9 +26,9 @@ export const nav = [
   { to: '/about', label: 'About' },
 ];
 
-// Every page on the site, grouped. The menu and footer use `sitemap` from content.ts, which drops unfinished pages.
-export const allPages: { title: string; links: [string, string][] }[] = [
-  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/case-studies', 'Case studies'], ['/contact', 'Contact']] },
+// Every page on the site, grouped. Used by the "All pages" menu and the footer.
+export const sitemap: { title: string; links: [string, string][] }[] = [
+  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
   { title: 'Services', links: [['/capabilities', 'All capabilities'], ['/solutions', 'Solutions overview'], ['/ai-integration', 'AI integration'], ['/product-development', 'Product development'], ['/mobile-apps', 'Mobile apps'], ['/application-support', 'Application support'], ['/it-support', 'IT support']] },
   { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/education', 'Education'], ['/public-sector', 'Public sector']] },
   { title: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },

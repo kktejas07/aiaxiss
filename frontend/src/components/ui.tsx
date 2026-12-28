@@ -89,12 +89,13 @@ export function Phones({ phones }: { phones: PhoneData[] }) {
     </>
   );
 }
-export function Slots({ items, ratio }: { items: { t: string; d: string; img?: string }[]; ratio: string }) {
+export function Slots({ items, ratio }: { items: { label: string; t: string; d: string }[]; ratio: string }) {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((s, i) => (
         <div key={i} className="flex flex-col gap-3">
-          {s.img && <img src={s.img} alt="" loading="lazy" className="w-full rounded-2xl border border-line2 object-cover" style={{ aspectRatio: ratio }} />}
+          {/* Replace this box with an <img> when you have the picture. */}
+          <div className="flex w-full items-center justify-center rounded-2xl border border-line2 bg-chip text-[13px] text-muted" style={{ aspectRatio: ratio }}>{s.label}</div>
           <span className="font-display text-xl">{s.t}</span>
           <span className="text-[14.5px] text-muted">{s.d}</span>
         </div>
