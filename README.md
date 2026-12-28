@@ -1,17 +1,20 @@
-# AI Axiss Inc — Welcome App
+# AI Axiss Inc
 
-A simple full-stack welcome page:
+The AI AXISS company website with its backend API.
 
 | Piece    | What it is | Where the code lives |
 | -------- | ---------- | -------------------- |
-| Frontend | React Native app (Expo). Runs on iOS/Android via Expo Go, and also builds to a web version that Dockploy serves. | `frontend/` |
+| Frontend | The company website: React + TypeScript + Tailwind CSS (Vite), 24 pages, dark and light themes. Builds to static files that Dockploy serves with nginx. | `frontend/` |
 | Backend  | Node.js + Express API on port **3000** | `backend/` |
+| Mobile   | The earlier React Native (Expo) welcome app, kept for reference. Not deployed. | `mobile/` |
 | Database | PostgreSQL 18, already created in Dockploy as service `ai-axiss-inc-aqjh5g` (database `aiaxiss-db`, user `aiaxiss-user`) | Dockploy (not in this repo) |
 
-The welcome page shows a message served by the backend from PostgreSQL, and the
-**Say hello / Check in** button records a visit in the `visits` table. If the API or
-database is unreachable, the app/backend fall back to a default welcome message instead
-of showing an error.
+See `frontend/README.md` for how the website is organised and the checklist of
+placeholders to fill in before launch (contact details, team, case studies, legal text).
+
+The backend still serves the welcome message and check-in endpoints used by the
+`mobile/` app. The website does not call the backend yet; its contact form opens the
+visitor's email app until `formEndpoint` is set in `frontend/src/site.ts`.
 
 ## API
 
@@ -30,12 +33,12 @@ docker compose up --build
 # Database:        localhost:5433 (aiaxiss-db / aiaxiss-user, local-only password)
 ```
 
-React Native on a phone (Expo Go, same Wi-Fi as your computer):
+Website only, with hot reload:
 
 ```bash
 cd frontend
 npm install
-EXPO_PUBLIC_API_URL=http://<your-computer-LAN-IP>:3000 npx expo start
+npm run dev      # http://localhost:5173
 ```
 
 ## Deploy in Dockploy
@@ -70,15 +73,15 @@ repo (`kktejas07/aiaxiss`, branch `main`) as follows:
 - Build Type: **Dockerfile**
 - Docker Context Path: `frontend`
 - Dockerfile Path: `Dockerfile`
-- Build Arg: `EXPO_PUBLIC_API_URL=https://api.aiaxiss.com`
-  (the value is baked in at build time; it must match the backend domain above)
+- Build Args: none needed. If `EXPO_PUBLIC_API_URL` is still set from the welcome app,
+  remove it (it is ignored).
 - Domain: add one for the frontend, container port **80**.
 
 ### Deploy order
 
 1. Database — already running, nothing to do.
 2. Backend — Deploy, then check `<backend-domain>/health` shows `"database": "connected"`.
-3. Frontend — Deploy with the build arg above, open `<frontend-domain>`.
+3. Frontend — Deploy, then open `<frontend-domain>`.
 
 ## Notes
 

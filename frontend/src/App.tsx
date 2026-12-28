@@ -1,0 +1,44 @@
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Capabilities from './pages/Capabilities';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Detail from './pages/Detail';
+import { CaseStudies, Legal, NotFound } from './pages/Misc';
+import pages from './data/pages.json';
+
+function readTheme() {
+  try { return localStorage.getItem('axiss-theme') === 'light'; } catch { return false; }
+}
+
+export default function App() {
+  const [light, setLight] = useState(readTheme);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', light);
+    try { localStorage.setItem('axiss-theme', light ? 'light' : 'dark'); } catch { /* storage unavailable */ }
+  }, [light]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return (
+    <div className="relative min-h-screen bg-bg text-fg">
+      <Navbar light={light} onToggleTheme={() => setLight((l) => !l)} />
+      <main className={pathname === '/' ? '' : 'pt-14 sm:pt-[58px]'}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/capabilities" element={<Capabilities />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/privacy" element={<Legal kind="privacy" />} />
+          <Route path="/terms" element={<Legal kind="terms" />} />
+          {Object.keys(pages).map((slug) => <Route key={slug} path={`/${slug}`} element={<Detail slug={slug} />} />)}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}

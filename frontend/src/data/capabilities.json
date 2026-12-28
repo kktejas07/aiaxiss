@@ -1,0 +1,197 @@
+{
+ "caps": [
+  {
+   "n": "01",
+   "t": "AI solutions and integration",
+   "long": "We design AI systems and integrate them into existing products and workflows: assistants, agents, document intelligence and knowledge search, with evaluation and guardrails designed in from the first sprint.",
+   "focus": [
+    "AI integration into existing apps",
+    "Assistants and agents",
+    "Document and knowledge intelligence",
+    "Evaluation and guardrails"
+   ],
+   "tech": [
+    "LLM APIs",
+    "RAG",
+    "Python",
+    "FastAPI",
+    "Vector search",
+    "AWS"
+   ]
+  },
+  {
+   "n": "02",
+   "t": "Product development",
+   "long": "A full product team of product managers, designers and engineers that takes an idea from discovery through design, build and launch, then keeps improving it.",
+   "focus": [
+    "Discovery and product strategy",
+    "UX and UI design",
+    "MVP to full release",
+    "Roadmap and iteration"
+   ],
+   "tech": [
+    "React",
+    "React Native",
+    "Kotlin",
+    "Python",
+    "Figma"
+   ]
+  },
+  {
+   "n": "03",
+   "t": "Software engineering",
+   "long": "Engineering teams that build and maintain web, mobile and backend systems, including modernization of what you already run.",
+   "focus": [
+    "Web and mobile apps",
+    "Backend and APIs",
+    "Legacy modernization",
+    "Quality engineering"
+   ],
+   "tech": [
+    "React",
+    "React Native",
+    "Kotlin",
+    "Java",
+    "Python",
+    "SQL"
+   ]
+  },
+  {
+   "n": "04",
+   "t": "IT consulting",
+   "long": "Senior consultants who assess where you are, recommend an architecture and roadmap, and stay involved while it is delivered.",
+   "focus": [
+    "Technology strategy and roadmaps",
+    "Architecture reviews",
+    "AI readiness assessment",
+    "Security assessment"
+   ],
+   "tech": [
+    "Cloud",
+    "Data",
+    "AI",
+    "Security"
+   ]
+  },
+  {
+   "n": "05",
+   "t": "Application support",
+   "long": "Support teams that monitor, maintain and enhance your applications, with clear ownership of incidents and fixes.",
+   "focus": [
+    "L2 and L3 support",
+    "Monitoring and incident response",
+    "Enhancements and bug fixes",
+    "Release management"
+   ],
+   "tech": [
+    "ITSM tools",
+    "Monitoring",
+    "CI/CD",
+    "SQL"
+   ]
+  },
+  {
+   "n": "06",
+   "t": "IT support",
+   "long": "Service desk and infrastructure support that keeps employees productive and systems healthy.",
+   "focus": [
+    "Service desk",
+    "Infrastructure and cloud operations",
+    "Access and identity",
+    "Device and endpoint support"
+   ],
+   "tech": [
+    "Cloud consoles",
+    "Ticketing",
+    "Identity",
+    "Endpoint tools"
+   ]
+  },
+  {
+   "n": "07",
+   "t": "AI and tech staffing",
+   "long": "Engineers, analysts and specialists for enterprise programs, assessed on real tasks before they reach your interview loop.",
+   "focus": [
+    "Contract and contract to hire",
+    "Full-time placement",
+    "Onshore and offshore teams",
+    "Partner-led programs"
+   ],
+   "tech": [
+    "AI and ML",
+    "Java",
+    "Mobile",
+    "Cloud",
+    "Data",
+    "QA",
+    "Security"
+   ]
+  },
+  {
+   "n": "08",
+   "t": "Cloud and data",
+   "long": "The platform work AI depends on: cloud foundations, data models and pipelines that stay reliable under load.",
+   "focus": [
+    "Cloud architecture",
+    "Data modelling",
+    "Pipelines and integration",
+    "Cost and reliability reviews"
+   ],
+   "tech": [
+    "AWS",
+    "SQL",
+    "ETL",
+    "Containers",
+    "CI/CD"
+   ]
+  },
+  {
+   "n": "09",
+   "t": "Technical assessment",
+   "long": "Structured coding and question-based assessment, powered by CodeSpectra, so hiring decisions rest on evidence.",
+   "focus": [
+    "Coding assessments",
+    "Question-based screening",
+    "Role-specific test design",
+    "Hiring-loop support"
+   ],
+   "tech": [
+    "CodeSpectra",
+    "Multi-language coding",
+    "Automated scoring"
+   ]
+  }
+ ],
+ "stack": [
+  {
+   "n": "01",
+   "t": "AI and machine learning",
+   "d": "LLM applications, retrieval, agents, evaluation"
+  },
+  {
+   "n": "02",
+   "t": "Backend",
+   "d": "Python, FastAPI, Java, service design"
+  },
+  {
+   "n": "03",
+   "t": "Mobile",
+   "d": "Android with Kotlin and Java, React Native"
+  },
+  {
+   "n": "04",
+   "t": "Web",
+   "d": "React, design systems, accessibility"
+  },
+  {
+   "n": "05",
+   "t": "Cloud and DevOps",
+   "d": "AWS, containers, CI/CD, observability"
+  },
+  {
+   "n": "06",
+   "t": "Data and security",
+   "d": "SQL, data modelling, penetration testing"
+  }
+ ]
+}
