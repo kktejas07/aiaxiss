@@ -7,6 +7,7 @@ import Capabilities from './pages/Capabilities';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Detail from './pages/Detail';
+import News from './pages/News';
 import { Legal, NotFound } from './pages/Misc';
 import { BlogList, BlogPost } from './pages/Blog';
 import pages from './data/pages.json';
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="/capabilities" element={<Capabilities />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/news" element={<News />} />
           <Route path="/insights" element={<BlogList />} />
           <Route path="/insights/:slug" element={<BlogPost />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
