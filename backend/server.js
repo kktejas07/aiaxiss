@@ -1,4 +1,6 @@
 const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const { Pool } = require('pg');
 
 const PORT = process.env.PORT || 3000;
@@ -165,6 +167,43 @@ app.get('/api/enquiries', async (req, res) => {
     console.error('GET /api/enquiries failed:', err.message);
     res.status(500).json({ ok: false });
   }
+});
+
+// ---- News posts -----------------------------------------------------------
+// Posts are JSON files in backend/content/posts (one file per post, named <slug>.json).
+// Shape: { slug, title, category, summary, source_name, source_url, published_at }
+// The weekly news job adds files there; no database or token is involved.
+const POSTS_DIR = path.join(__dirname, 'content', 'posts');
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,120}$/;
+
+function loadPosts() {
+  let files = [];
+  try {
+    files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.json'));
+  } catch {
+    return [];
+  }
+  const posts = [];
+  for (const file of files) {
+    try {
+      const post = JSON.parse(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
+      if (post && SLUG_RE.test(post.slug || '') && post.title && post.published_at) posts.push(post);
+    } catch (err) {
+      console.error(`Skipping unreadable post ${file}:`, err.message);
+    }
+  }
+  return posts.sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
+}
+
+app.get('/api/posts', (req, res) => {
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+  res.json({ posts: loadPosts().slice(0, limit) });
+});
+
+app.get('/api/posts/:slug', (req, res) => {
+  const post = SLUG_RE.test(req.params.slug) && loadPosts().find((p) => p.slug === req.params.slug);
+  if (!post) return res.status(404).json({ error: 'not found' });
+  res.json(post);
 });
 
 app.listen(PORT, '0.0.0.0', () => {
