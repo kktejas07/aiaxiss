@@ -1,21 +1,15 @@
-# Build stage: export the React Native (Expo) app for web.
+# Build stage: compile the React + Vite website to static files.
 FROM node:20-alpine AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 
 COPY . .
+RUN npm run build
 
-# Baked into the web bundle at build time. Set this in Dockploy as a build
-# arg to your backend domain, e.g. https://api.example.com
-ARG EXPO_PUBLIC_API_URL=""
-ENV EXPO_PUBLIC_API_URL=$EXPO_PUBLIC_API_URL
-
-RUN npx expo export --platform web
-
-# Serve stage: plain static hosting of the exported web build.
+# Serve stage: plain static hosting of the built site.
 FROM nginx:alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf

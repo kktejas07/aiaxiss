@@ -30,11 +30,7 @@ services:
         condition: service_healthy
 
   frontend:
-    build:
-      context: ./frontend
-      args:
-        # Browser on your machine calls the backend published on localhost:3000
-        EXPO_PUBLIC_API_URL: http://localhost:3000
+    build: ./frontend
     ports:
       - "8081:80"
     depends_on:
