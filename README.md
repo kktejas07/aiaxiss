@@ -23,7 +23,7 @@ enquiry in PostgreSQL. The backend also still serves the welcome endpoints used 
 | `GET /health` | `{ status, database }` health check |
 | `GET /api/welcome` | Latest welcome message + total check-ins |
 | `POST /api/welcome/visit` | Records a check-in, returns the updated message + count |
-| `POST /api/contact` | Saves a website enquiry (`name`, `email`, `company`, `need`, `message`) in the `enquiries` table |
+| `POST /api/contact` | Saves a website enquiry (`name`, `email`, `company`, `need`, `message`) in the `enquiries` table. Also emails it to `hr@aiaxiss.com` once `SMTP_HOST` and the other mail settings in `backend/.env.example` are set on the Backend app |
 | `GET /api/enquiries` | Lists enquiries. Needs `ADMIN_TOKEN` set and sent as `Authorization: Bearer <token>` |
 
 ## Run locally (full stack)

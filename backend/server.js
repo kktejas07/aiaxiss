@@ -1,4 +1,5 @@
 const express = require('express');
+const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
 const { Pool } = require('pg');
@@ -126,6 +127,41 @@ function tooMany(ip) {
   return hits.length > 5;
 }
 
+// Emails each saved enquiry to ENQUIRY_TO. Off until SMTP_HOST is set.
+const { SMTP_HOST, SMTP_USER, SMTP_PASS } = process.env;
+const SMTP_PORT = Number(process.env.SMTP_PORT) || 587;
+const ENQUIRY_TO = process.env.ENQUIRY_TO || 'hr@aiaxiss.com';
+const MAIL_FROM = process.env.MAIL_FROM || 'hr@aiaxiss.com';
+const mailer = SMTP_HOST
+  ? nodemailer.createTransport({
+      host: SMTP_HOST,
+      port: SMTP_PORT,
+      secure: SMTP_PORT === 465,
+      requireTLS: !!SMTP_USER, // never send the password over an unencrypted connection
+      auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 20000,
+    })
+  : null;
+if (!mailer) console.warn('SMTP_HOST is not set - enquiries are saved but not emailed.');
+
+// The enquiry is already saved when this runs, so a mail problem is logged and never shown to the visitor.
+async function emailEnquiry(id, { name, company, email, need, message }) {
+  if (!mailer) return;
+  try {
+    await mailer.sendMail({
+      from: { name: 'AI AXISS website', address: MAIL_FROM },
+      to: ENQUIRY_TO,
+      replyTo: { name, address: email },
+      subject: `Website enquiry: ${need || 'no topic'}`,
+      text: `Name: ${name}\nCompany: ${company || '-'}\nEmail: ${email}\nNeed: ${need || '-'}\n\n${message || '(no message)'}\n\nEnquiry number ${id}. Reply to this email to answer ${name}.`,
+    });
+  } catch (err) {
+    console.error(`Emailing enquiry ${id} failed (it is saved in the database):`, err.message);
+  }
+}
+
 app.post('/api/contact', async (req, res) => {
   const body = req.body || {};
   // "website" is a hidden field real visitors never fill in; bots do.
@@ -142,12 +178,13 @@ app.post('/api/contact', async (req, res) => {
   if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
-    await pool.query(
-      'INSERT INTO enquiries (name, company, email, need, message) VALUES ($1, $2, $3, $4, $5)',
+    const { rows } = await pool.query(
+      'INSERT INTO enquiries (name, company, email, need, message) VALUES ($1, $2, $3, $4, $5) RETURNING id',
       [name, company || null, email, need || null, message || null]
     );
     console.log(`New enquiry from ${email} (${need || 'no topic'})`);
     res.json({ ok: true });
+    emailEnquiry(rows[0].id, { name, company, email, need, message });
   } catch (err) {
     console.error('POST /api/contact failed:', err.message);
     res.status(500).json({ ok: false, error: 'Could not save your message.' });
