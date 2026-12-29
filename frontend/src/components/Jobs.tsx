@@ -1,5 +1,5 @@
 import { jobs } from '../data/jobs';
-import { site } from '../site';
+import ApplyForm from './ApplyForm';
 import Reveal from './Reveal';
 import { Eyebrow, H2, Wrap } from './ui';
 
@@ -31,15 +31,21 @@ export default function Jobs() {
                   <div><h3 className="mb-3 text-[13px] uppercase tracking-[0.14em] text-muted">What you will do</h3><ul className="flex list-disc flex-col gap-2 pl-5 text-[15px] text-sub">{j.duties.map((d) => <li key={d}>{d}</li>)}</ul></div>
                   <div><h3 className="mb-3 text-[13px] uppercase tracking-[0.14em] text-muted">What we look for</h3><ul className="flex list-disc flex-col gap-2 pl-5 text-[15px] text-sub">{j.requirements.map((d) => <li key={d}>{d}</li>)}</ul></div>
                 </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <a href={`mailto:${site.email}?subject=${encodeURIComponent('Application: ' + j.title)}`} className="inline-flex min-h-[48px] items-center rounded-full bg-btn px-6 font-semibold text-white transition-all hover:shadow-[0_0_0_6px_rgba(96,165,250,0.3)]">Apply by email</a>
-                  <span className="text-sm text-muted">Send your resume to {site.email} with the role title in the subject.</span>
-                </div>
+                <ApplyForm jobId={j.id} jobTitle={j.title} />
               </div>
             </details>
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-10">
+          <details className="job group rounded-2xl border border-line bg-card open:border-line2">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-6 sm:px-8 [&::-webkit-details-marker]:hidden">
+              <span className="flex flex-col gap-1.5"><span className="font-display text-2xl leading-tight">Don't see your role?</span><span className="text-sm text-muted">Send a general application and we will keep your resume on file.</span></span>
+              <span className="text-sm font-medium text-ac group-open:hidden">Send resume +</span><span className="hidden text-sm font-medium text-ac group-open:inline">Close −</span>
+            </summary>
+            <div className="job-body border-t border-line px-6 py-7 sm:px-8"><ApplyForm jobId="general" jobTitle="General application" /></div>
+          </details>
+        </Reveal>
         <p className="mt-6 text-sm text-muted">AI AXISS is an equal opportunity employer.</p>
       </Wrap>
     </section>

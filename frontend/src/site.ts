@@ -10,6 +10,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/krishna-chintakayala',
   // The contact form posts here (the Express backend in ../backend). Override the API address with VITE_API_URL at build time.
   formEndpoint: `${apiBase}/api/contact`,
+  // Job applications with a resume post here.
+  applyEndpoint: `${apiBase}/api/apply`,
   // Looping videos from MotionSites. Download them into public/assets/ before launch and point these at the local copies.
   orbVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260421_072701_f6a01abb-eb30-4559-9d6e-774362defbc3.mp4',
   videos: {

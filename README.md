@@ -25,6 +25,9 @@ enquiry in PostgreSQL. The backend also still serves the welcome endpoints used 
 | `POST /api/welcome/visit` | Records a check-in, returns the updated message + count |
 | `POST /api/contact` | Saves a website enquiry (`name`, `email`, `company`, `need`, `message`) in the `enquiries` table. Also emails it to `hr@aiaxiss.com` once `SMTP_HOST` and the other mail settings in `backend/.env.example` are set on the Backend app |
 | `GET /api/enquiries` | Lists enquiries. Needs `ADMIN_TOKEN` set and sent as `Authorization: Bearer <token>` |
+| `POST /api/apply` | Saves a job application with its resume (`name`, `email`, `phone`, `linkedin`, `note`, `jobId`, `jobTitle`, `resumeName`, `resume` as base64; PDF, DOC or DOCX up to 5 MB) in the `applications` table. Also emails it with the resume attached to `ENQUIRY_TO` when SMTP is set |
+| `GET /api/applications` | Lists applications (without files). Needs `ADMIN_TOKEN` |
+| `GET /api/applications/:id/resume` | Downloads one resume. Needs `ADMIN_TOKEN` |
 
 ## Run locally (full stack)
 

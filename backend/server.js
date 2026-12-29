@@ -8,7 +8,10 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 const app = express();
-app.use(express.json({ limit: '50kb' }));
+// Job applications carry a resume (base64 in JSON), so that one route gets a larger body limit.
+const smallJson = express.json({ limit: '50kb' });
+const applyJson = express.json({ limit: '8mb' });
+app.use((req, res, next) => (req.path === '/api/apply' ? applyJson : smallJson)(req, res, next));
 
 // Simple CORS so the Expo web build (different origin in Dockploy) can call the API.
 app.use((req, res, next) => {
@@ -38,6 +41,20 @@ async function initDb() {
     );
     CREATE TABLE IF NOT EXISTS visits (
       id SERIAL PRIMARY KEY,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+    CREATE TABLE IF NOT EXISTS applications (
+      id SERIAL PRIMARY KEY,
+      job_id TEXT,
+      job_title TEXT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT,
+      linkedin TEXT,
+      note TEXT,
+      resume_name TEXT NOT NULL,
+      resume_type TEXT NOT NULL,
+      resume BYTEA NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
     CREATE TABLE IF NOT EXISTS enquiries (
@@ -188,6 +205,94 @@ app.post('/api/contact', async (req, res) => {
   } catch (err) {
     console.error('POST /api/contact failed:', err.message);
     res.status(500).json({ ok: false, error: 'Could not save your message.' });
+  }
+});
+
+// ---- Job applications ------------------------------------------------------
+// Saves each application with its resume in the `applications` table and, when SMTP is
+// configured, emails it to ENQUIRY_TO with the resume attached.
+
+const RESUME_MAX = 5 * 1024 * 1024;
+// Allowed resume types, checked against the first bytes of the file, not just its name.
+const RESUME_TYPES = [
+  { ext: 'pdf', mime: 'application/pdf', magic: [0x25, 0x50, 0x44, 0x46] },
+  { ext: 'docx', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', magic: [0x50, 0x4b, 0x03, 0x04] },
+  { ext: 'doc', mime: 'application/msword', magic: [0xd0, 0xcf, 0x11, 0xe0] },
+];
+
+app.post('/api/apply', async (req, res) => {
+  const body = req.body || {};
+  if (clean(body.website, 200)) return res.json({ ok: true });
+  const name = clean(body.name, 200);
+  const email = clean(body.email, 320);
+  const phone = clean(body.phone, 50);
+  const linkedin = clean(body.linkedin, 300);
+  const note = clean(body.note, 3000);
+  const jobId = clean(body.jobId, 100);
+  const jobTitle = clean(body.jobTitle, 200);
+  const resumeName = clean(body.resumeName, 200).replace(/[^\w.\- ()]/g, '_');
+  if (!name || !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
+  if (typeof body.resume !== 'string' || !resumeName) return res.status(400).json({ ok: false, error: 'Attach your resume.' });
+  const file = Buffer.from(body.resume, 'base64');
+  const ext = resumeName.split('.').pop().toLowerCase();
+  const type = RESUME_TYPES.find((t) => t.ext === ext && t.magic.every((b, i) => file[i] === b));
+  if (!type) return res.status(400).json({ ok: false, error: 'Resume must be a PDF, DOC or DOCX file.' });
+  if (file.length === 0 || file.length > RESUME_MAX) return res.status(400).json({ ok: false, error: 'Resume must be 5 MB or smaller.' });
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
+  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many submissions. Try again later.' });
+  if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
+  try {
+    const { rows } = await pool.query(
+      `INSERT INTO applications (job_id, job_title, name, email, phone, linkedin, note, resume_name, resume_type, resume)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+      [jobId || null, jobTitle || null, name, email, phone || null, linkedin || null, note || null, resumeName, type.mime, file]
+    );
+    console.log(`New application from ${email} (${jobTitle || 'general'})`);
+    res.json({ ok: true });
+    if (mailer) {
+      mailer.sendMail({
+        from: { name: 'AI AXISS website', address: MAIL_FROM },
+        to: ENQUIRY_TO,
+        replyTo: { name, address: email },
+        subject: `Job application: ${jobTitle || 'General application'}`,
+        text: `Role: ${jobTitle || 'General application'}\nName: ${name}\nEmail: ${email}\nPhone: ${phone || '-'}\nLinkedIn: ${linkedin || '-'}\n\n${note || '(no note)'}\n\nApplication number ${rows[0].id}. The resume is attached.`,
+        attachments: [{ filename: resumeName, content: file, contentType: type.mime }],
+      }).catch((err) => console.error(`Emailing application ${rows[0].id} failed (it is saved in the database):`, err.message));
+    }
+  } catch (err) {
+    console.error('POST /api/apply failed:', err.message);
+    res.status(500).json({ ok: false, error: 'Could not save your application.' });
+  }
+});
+
+// List applications (without the files) and download one resume. Both need ADMIN_TOKEN.
+function isAdmin(req) {
+  const token = process.env.ADMIN_TOKEN;
+  return !!token && req.headers.authorization === `Bearer ${token}`;
+}
+app.get('/api/applications', async (req, res) => {
+  if (!isAdmin(req)) return res.sendStatus(401);
+  if (!pool || !dbReady) return res.status(503).json({ ok: false });
+  try {
+    const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
+    res.json(rows);
+  } catch (err) {
+    console.error('GET /api/applications failed:', err.message);
+    res.status(500).json({ ok: false });
+  }
+});
+app.get('/api/applications/:id/resume', async (req, res) => {
+  if (!isAdmin(req)) return res.sendStatus(401);
+  if (!pool || !dbReady) return res.status(503).json({ ok: false });
+  try {
+    const { rows } = await pool.query('SELECT resume_name, resume_type, resume FROM applications WHERE id = $1', [Number(req.params.id) || 0]);
+    if (!rows[0]) return res.sendStatus(404);
+    res.setHeader('Content-Type', rows[0].resume_type);
+    res.setHeader('Content-Disposition', `attachment; filename="${rows[0].resume_name}"`);
+    res.send(rows[0].resume);
+  } catch (err) {
+    console.error('GET /api/applications/:id/resume failed:', err.message);
+    res.status(500).json({ ok: false });
   }
 });
 

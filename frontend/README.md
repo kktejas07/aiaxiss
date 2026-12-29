@@ -47,3 +47,23 @@ post, and add its address to `public/sitemap.xml`.
 The `Dockerfile` builds the site and serves it with nginx on port 80 (`nginx.conf` sends
 unknown paths to `index.html`, which the client-side routes need, and answers `/healthz`).
 In Dockploy the Frontend app uses Docker context `frontend` and Dockerfile `Dockerfile`.
+
+## Job applications
+
+Each role on Careers has an application form with resume upload (PDF, DOC or DOCX, up to 5 MB), plus a
+general application at the bottom. It posts to `${VITE_API_URL}/api/apply`. The backend saves the
+application and resume in the database and, once SMTP is set, emails it to HR with the resume attached.
+If sending fails, the form tells the applicant to email hr@aiaxiss.com instead.
+
+## Search and AI visibility (SEO, AEO, GEO)
+
+`npm run build` writes a complete HTML file for every page (`scripts/prerender.mjs`), so search engines
+and AI assistants read the real content without running JavaScript. It also writes:
+
+- `sitemap.xml` with every page, built from the routes (hidden pages are left out)
+- `llms.txt`, a plain-text guide to the company and site for AI assistants
+- structured data per page: Organization, WebSite, FAQPage (Home), JobPosting (Careers), Service, Article, BreadcrumbList
+
+Titles, descriptions and structured data live in `src/seo.ts`; the Home questions in `src/data/faq.ts`.
+`public/robots.txt` allows search engines and AI crawlers. Job `posted` dates in `src/data/jobs.ts` must be
+the real date each role was posted. Unknown addresses get `app.html` (see `nginx.conf`).

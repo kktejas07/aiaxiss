@@ -5,6 +5,7 @@ import StrandsHero from '../components/StrandsHero';
 import LazyVideo from '../components/LazyVideo';
 import { Band, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import home from '../data/home.json';
+import { faq } from '../data/faq';
 import { isHidden, site } from '../site';
 import { useMeta } from '../meta';
 
@@ -231,6 +232,23 @@ export default function Home() {
           </div>
         </Wrap>
       </Band>
+
+      <section className="border-t border-line">
+        <Wrap>
+          <Eyebrow>Questions</Eyebrow>
+          <H2>Common questions about AI AXISS</H2>
+          <div className="flex flex-col border-t border-line">
+            {faq.map((f) => (
+              <details key={f.q} className="job group border-b border-line">
+                <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-display text-xl font-normal">{f.q}</h3><span aria-hidden className="text-ac group-open:rotate-45 transition-transform duration-300">+</span>
+                </summary>
+                <p className="job-body max-w-[820px] pb-6 text-[17px] text-sub">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Wrap>
+      </section>
 
       <CtaBand title="Have an AI program that needs to move? Let's scope it." />
     </>
