@@ -1,7 +1,51 @@
 // Blog posts for the Insights page. To add a post, add an entry at the top of this list.
-export type Post = { slug: string; title: string; date: string; category: string; minutes: number; excerpt: string; body: { h?: string; p: string[] }[] };
+export type Post = { slug: string; title: string; date: string; category: string; minutes: number; excerpt: string; body: { h?: string; p: string[] }[]; image?: { src: string; alt: string } };
 
 export const posts: Post[] = [
+  {
+    slug: "payroll-without-month-end-scramble",
+    title: "Payroll without the month-end scramble",
+    date: "2026-12-29", category: "Hyra product", minutes: 3,
+    excerpt: "Payroll goes wrong at the hand-offs: attendance to salary, salary to approval, approval to the bank. Hyra runs those four steps as one pipeline.",
+    image: { src: "/insights/hyra-payroll.png", alt: "The Payroll Runs screen in Hyra, showing the four-stage processing pipeline and this month's totals" },
+    body: [
+      { p: ["Most payroll problems are not calculation problems. They are hand-off problems. Attendance lives in one place, leave in another, deductions in a spreadsheet, and the bank file in an email. Every hand-off is a chance for a number to change without anyone noticing."] },
+      { h: "One pipeline, four stages", p: ["Hyra shows payroll as a single pipeline on the Payroll Runs screen. First, attendance and approved leave are synced in. Second, overtime, bonuses and statutory deductions are calculated. Third, a maker-checker review signs the run off and prepares the bank file. Fourth, the payout is disbursed and payslips are published.", "Because the stages sit on one screen, anyone on the team can see where a run is and what is holding it up, instead of asking around."] },
+      { h: "Statutory deductions, worked out for you", p: ["For Indian payroll, Hyra works out PF, ESI, professional tax and TDS for each cycle, so the team reviews numbers instead of building them. Payslips are ready to publish and send once the run is approved."] },
+      { h: "Staffing pay from approved timesheets", p: ["For companies that place people with clients, pay depends on hours. Hyra can drive staffing pay from approved timesheets, so what was approved is what gets paid."] },
+      { h: "A person still signs off", p: ["Automation does the repetitive part. The approval step stays with people, which is where it belongs for money going out of the company."] },
+      { p: ["Hyra is the AI-first HR, payroll and staffing platform at hyra.org.in. The screenshot above is from the Hyra website and uses demo data."] },
+    ],
+  },
+  {
+    slug: "never-miss-an-immigration-deadline",
+    title: "Never miss an immigration deadline again",
+    date: "2026-12-29", category: "Hyra product", minutes: 3,
+    excerpt: "I-94, LCA, PERM, I-9: for employers of foreign workers, an expired document is a compliance problem. Hyra watches the dates so a spreadsheet does not have to.",
+    image: { src: "/insights/hyra-immigration-ai.png", alt: "Hyra's immigration assistant answering a question with its sources, and an I-94 expiry alert (illustration with made-up names)" },
+    body: [
+      { p: ["If your company sponsors or employs people on work visas, you already know the pattern. Documents expire on different dates, owned by different people, tracked in a shared sheet that is current only until someone forgets to update it."] },
+      { h: "Alerts before something runs out", p: ["Hyra's immigration and compliance AI raises an alert before an I-94, LCA, PERM, I-9 or other work document expires. The point is time: enough warning to act, not a notice after the date has passed."] },
+      { h: "Questions answered with their sources", p: ["The assistant answers US immigration questions, helps with visa checks and looks up SOC codes. Each answer shows its sources and how confident it is, so the person asking can check the answer instead of taking it on trust."] },
+      { h: "Case status in one place", p: ["Once an account is connected, case status from USCIS is pulled in alongside the rest of the employee record, so HR does not have to check each case by hand."] },
+      { h: "Reads and flags, people decide", p: ["Hyra reads, answers and flags. Anything that is filed or sent still goes past a person first. This is general information, not legal advice, and immigration decisions should be confirmed with qualified counsel."] },
+      { p: ["The immigration and compliance AI is an add-on for US teams in Hyra (hyra.org.in). The example above is an illustration with made-up names."] },
+    ],
+  },
+  {
+    slug: "suppliers-customers-and-paperwork-in-one-place",
+    title: "Suppliers, customers and their paperwork in one place",
+    date: "2026-12-29", category: "Hyra product", minutes: 3,
+    excerpt: "Contracts in one folder, invoices in another, and partners asking for status by email. Hyra's vendor management puts the relationship and the paperwork together.",
+    image: { src: "/insights/hyra-vendors.png", alt: "Hyra's vendor management list showing suppliers and customers with contract and invoice status (illustration with made-up names)" },
+    body: [
+      { p: ["Companies that run on partners, subcontractors and clients end up with the same mess: the contract is in one place, the timesheets in another, and the invoice status lives in somebody's inbox."] },
+      { h: "Both directions in one list", p: ["In Hyra, suppliers and customers sit in the same vendor list, each with their contracts. You can see at a glance who is active, when a contract runs to, and how many requirements are open for a customer."] },
+      { h: "A login for your partners", p: ["Partners get their own login. They can see their contracts and upload the documents you need, so you stop chasing files by email and they stop asking where things stand."] },
+      { h: "Invoices, payments and receivables", p: ["Supplier invoices, payments and receivables are tracked next to the contract they belong to. When timesheets are approved, the invoice they feed can be seen in the same place."] },
+      { p: ["Vendor management is part of Hyra (hyra.org.in), alongside HR, payroll, documents and e-sign. The example above is an illustration with made-up names."] },
+    ],
+  },
   {
     slug: 'ai-in-production',
     title: 'What it really takes to run AI in production',

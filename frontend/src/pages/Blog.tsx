@@ -45,6 +45,7 @@ export function BlogPost() {
         <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">{post.title}</h1>
         <p className="mt-5 text-sm text-muted">{fmt(post.date)} · {post.minutes} min read · AI AXISS team</p>
         <p className="mt-8 text-xl leading-relaxed text-sub">{post.excerpt}</p>
+        {post.image && <img src={post.image.src} alt={post.image.alt} loading="lazy" className="mt-8 w-full rounded-2xl border border-line" />}
         <div className="mt-8 flex flex-col gap-5 text-[17px] leading-[1.75] text-sub">
           {post.body.map((b, i) => (
             <section key={i} className="flex flex-col gap-4">
