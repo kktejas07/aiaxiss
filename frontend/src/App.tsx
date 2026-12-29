@@ -11,6 +11,7 @@ import News from './pages/News';
 import { Legal, NotFound } from './pages/Misc';
 import { BlogList, BlogPost } from './pages/Blog';
 import pages from './data/pages.json';
+import { hiddenPages } from './site';
 
 function readTheme() {
   try { return localStorage.getItem('axiss-theme') === 'light'; } catch { return false; }
@@ -38,7 +39,7 @@ export default function App() {
           <Route path="/insights/:slug" element={<BlogPost />} />
           <Route path="/privacy" element={<Legal kind="privacy" />} />
           <Route path="/terms" element={<Legal kind="terms" />} />
-          {Object.keys(pages).map((slug) => <Route key={slug} path={`/${slug}`} element={<Detail slug={slug} />} />)}
+          {Object.keys(pages).filter((slug) => !hiddenPages.includes(slug)).map((slug) => <Route key={slug} path={`/${slug}`} element={<Detail slug={slug} />} />)}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

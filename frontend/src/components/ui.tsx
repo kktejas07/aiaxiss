@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import NeuralField from './NeuralField';
 import LazyVideo from './LazyVideo';
-import { site } from '../site';
+import { isHidden, site } from '../site';
 
 export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <div className="mb-4 text-[13px] uppercase tracking-[0.18em] text-ac">{children}</div>
@@ -28,7 +28,7 @@ export type Tile = { t: string; d: string; to?: string; n?: string };
 export function Tiles({ items }: { items: Tile[] }) {
   return (
     <div className="grid grid-cols-1 border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((it, i) => {
+      {items.filter((it) => !isHidden(it.to)).map((it, i) => {
         const inner = (
           <>
             <span className="font-display text-sm text-ac">{it.n ?? String(i + 1).padStart(2, '0')}</span>

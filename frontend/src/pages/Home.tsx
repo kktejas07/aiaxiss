@@ -5,7 +5,7 @@ import StrandsHero from '../components/StrandsHero';
 import LazyVideo from '../components/LazyVideo';
 import { Band, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import home from '../data/home.json';
-import { site } from '../site';
+import { isHidden, site } from '../site';
 import { useMeta } from '../meta';
 
 const stats: [string, string][] = [['2015', 'Founded'], ['20+', 'Enterprise programs served'], ['2', 'Hubs: Princeton, NJ and Hyderabad'], ['US + India', 'Onshore and offshore delivery']];
@@ -191,7 +191,7 @@ export default function Home() {
             <p className="max-w-[420px] text-muted">Regulated, high-volume environments where security reviews, audits and uptime are part of the job.</p>
           </div>
           <div className="flex min-w-[300px] flex-[2] flex-col">
-            {home.inds.map((it) => (
+            {(home.inds as { t: string; d: string; page?: string }[]).filter((it) => !isHidden(it.page)).map((it) => (
               <div key={it.t} className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-line py-5"><span className="font-display text-[22px]">{it.t}</span><span className="text-[15px] text-muted">{it.d}</span></div>
             ))}
             <Link to="/banking" className="lift mt-8 flex flex-col gap-3.5 rounded-2xl border border-line bg-card p-7">

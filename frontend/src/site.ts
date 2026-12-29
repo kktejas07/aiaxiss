@@ -28,9 +28,15 @@ export const nav = [
 ];
 
 // Every page on the site, grouped. Used by the "All pages" menu and the footer.
-export const sitemap: { title: string; links: [string, string][] }[] = [
+// Pages that are kept in the code but hidden from the site: no address, no menu, footer or hub links.
+// To show a page again, remove its name from this list and add its address back to public/sitemap.xml.
+export const hiddenPages = ['education'];
+export const isHidden = (path?: string) => !!path && hiddenPages.includes(path.replace(/^\//, ''));
+
+const allPages: { title: string; links: [string, string][] }[] = [
   { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
   { title: 'Services', links: [['/capabilities', 'All capabilities'], ['/solutions', 'Solutions overview'], ['/ai-integration', 'AI integration'], ['/product-development', 'Product development'], ['/mobile-apps', 'Mobile apps'], ['/application-support', 'Application support'], ['/it-support', 'IT support']] },
-  { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/public-sector', 'Public sector']] },
+  { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/education', 'Education'], ['/public-sector', 'Public sector']] },
   { title: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },
 ];
+export const sitemap = allPages.map((g) => ({ ...g, links: g.links.filter(([to]) => !isHidden(to)) }));
