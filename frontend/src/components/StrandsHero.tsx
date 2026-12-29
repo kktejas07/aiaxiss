@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 import Reveal from './Reveal';
 import { Pill } from './ui';
+import HeroVoice from './HeroVoice';
 
 const paths = [
   'M-40 1180 C 320 1040, 520 560, 900 500 S 1320 220, 1500 60',
@@ -52,9 +53,8 @@ export default function StrandsHero() {
             <Reveal as="span" delay={340} className="block pl-10 sm:pl-20">// People</Reveal>
             <Reveal as="span" delay={460} className="block pl-16 sm:pl-32">Who ship</Reveal>
           </h1>
-          <div className="flex w-full max-w-xs flex-col items-start">
-            <Reveal delay={400} className={`mb-6 flex w-full items-center justify-between sm:mb-8 ${label}`}><span className="text-lg">( A )</span><span className="text-xs text-white/70">[ 001 /004 ]</span></Reveal>
-            <Reveal delay={520}><p className="mb-6 text-sm leading-relaxed text-white/85 drop-shadow-md sm:mb-8">AI AXISS designs and builds AI systems, then puts the engineers in place to run them. One team across Princeton and Hyderabad, working with enterprise programs since 2015.</p></Reveal>
+          <div className="flex w-full max-w-sm flex-col items-start">
+            <Reveal delay={400} className="mb-6 w-full"><HeroVoice /></Reveal>
             <Reveal delay={640} className="w-full"><Pill to="/contact" className="block w-full">Talk to our team</Pill></Reveal>
           </div>
         </div>

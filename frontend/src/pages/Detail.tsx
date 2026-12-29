@@ -1,5 +1,6 @@
 import pagesData from '../data/pages.json';
 import { useMeta } from '../meta';
+import Jobs from '../components/Jobs';
 import { Band, Cards, CtaBand, Eyebrow, H2, PageHero, Phones, Slots, Tiles, Wrap, type PhoneData, type Tile } from '../components/ui';
 
 type Section =
@@ -22,6 +23,7 @@ export default function Detail({ slug }: { slug: string }) {
         if (s.type === 'cards') return <Band key={i}><Wrap><H2>{s.title}</H2><Cards items={s.items} /></Wrap></Band>;
         return <Band key={i}><Wrap><H2>{s.title}</H2><Slots items={s.items} ratio={s.ratio} /></Wrap></Band>;
       })}
+      {slug === 'careers' && <Jobs />}
       <CtaBand title={p.cta} btn={p.ctaBtn} />
     </>
   );

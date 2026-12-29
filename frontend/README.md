@@ -25,6 +25,11 @@ backend saves in the `enquiries` table. If the backend cannot be reached, the vi
 email `hr@aiaxiss.com`. To read enquiries, set `ADMIN_TOKEN` on the backend and call
 `GET /api/enquiries` with `Authorization: Bearer <token>`.
 
+## Careers
+
+Open roles live in `src/data/jobs.ts`. Each role's `posted` date must be the real day it went live.
+Add a role at the top of the list, or delete an entry to close it.
+
 ## Blog
 
 Insights articles live in `src/data/posts.ts`. Add an entry at the top of the list to publish a new
