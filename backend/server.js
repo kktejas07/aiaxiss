@@ -9,6 +9,10 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 const app = express();
+// How many proxies sit in front of this server. Dokploy's Traefik is one; use 2 if a CDN such as Cloudflare is added.
+// Express then takes the visitor's address (req.ip) from the proxy, not from whatever the caller sent.
+const hops = Number(process.env.TRUST_PROXY ?? 1);
+app.set('trust proxy', Number.isInteger(hops) && hops >= 0 ? hops : 1);
 // Job applications carry a resume (base64 in JSON), so that one route gets a larger body limit.
 const smallJson = express.json({ limit: '50kb' });
 const applyJson = express.json({ limit: '8mb' });
@@ -194,8 +198,7 @@ app.post('/api/contact', async (req, res) => {
   if (!name || !EMAIL_RE.test(email)) {
     return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
   }
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
-  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
+  if (tooMany(req.ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
@@ -241,8 +244,7 @@ app.post('/api/apply', async (req, res) => {
   const type = RESUME_TYPES.find((t) => t.ext === ext && t.magic.every((b, i) => file[i] === b));
   if (!type) return res.status(400).json({ ok: false, error: 'Resume must be a PDF, DOC or DOCX file.' });
   if (file.length === 0 || file.length > RESUME_MAX) return res.status(400).json({ ok: false, error: 'Resume must be 5 MB or smaller.' });
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
-  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many submissions. Try again later.' });
+  if (tooMany(req.ip)) return res.status(429).json({ ok: false, error: 'Too many submissions. Try again later.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
@@ -269,13 +271,22 @@ app.post('/api/apply', async (req, res) => {
 });
 
 // List applications (without the files) and download one resume. Both need ADMIN_TOKEN.
+// After 20 wrong tokens in 10 minutes an address has to wait, even with the right one.
+const FAIL_WINDOW = 10 * 60 * 1000;
+const failures = new Map();
 const sha = (v) => crypto.createHash('sha256').update(v).digest();
-function isAdmin(req) {
+function requireAdmin(req, res, next) {
+  const now = Date.now();
+  let f = failures.get(req.ip);
+  if (f && now - f.since >= FAIL_WINDOW) { failures.delete(req.ip); f = undefined; }
+  if (f && f.count >= 20) return res.sendStatus(429);
   const token = process.env.ADMIN_TOKEN;
-  return !!token && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${token}`));
+  if (token && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${token}`))) return next();
+  if (failures.size > 5000) for (const [ip, x] of failures) if (now - x.since >= FAIL_WINDOW) failures.delete(ip);
+  failures.set(req.ip, { since: f ? f.since : now, count: f ? f.count + 1 : 1 });
+  res.sendStatus(401);
 }
-app.get('/api/applications', async (req, res) => {
-  if (!isAdmin(req)) return res.sendStatus(401);
+app.get('/api/applications', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, status, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
@@ -285,8 +296,7 @@ app.get('/api/applications', async (req, res) => {
     res.status(500).json({ ok: false });
   }
 });
-app.get('/api/applications/:id/resume', async (req, res) => {
-  if (!isAdmin(req)) return res.sendStatus(401);
+app.get('/api/applications/:id/resume', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT resume_name, resume_type, resume FROM applications WHERE id = $1', [Number(req.params.id) || 0]);
@@ -302,8 +312,7 @@ app.get('/api/applications/:id/resume', async (req, res) => {
 
 // Read the enquiries. Only works when ADMIN_TOKEN is set in the environment:
 //   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<backend-domain>/api/enquiries
-app.get('/api/enquiries', async (req, res) => {
-  if (!isAdmin(req)) return res.sendStatus(401);
+app.get('/api/enquiries', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 500');
@@ -317,8 +326,7 @@ app.get('/api/enquiries', async (req, res) => {
 // Marks an enquiry or application as new, replied or closed. The inbox page uses this.
 const STATUSES = ['new', 'replied', 'closed'];
 for (const table of ['enquiries', 'applications']) {
-  app.post(`/api/${table}/:id/status`, async (req, res) => {
-    if (!isAdmin(req)) return res.sendStatus(401);
+  app.post(`/api/${table}/:id/status`, requireAdmin, async (req, res) => {
     const status = (req.body || {}).status;
     if (!STATUSES.includes(status) || !/^\d{1,9}$/.test(req.params.id)) return res.sendStatus(400);
     if (!pool || !dbReady) return res.status(503).json({ ok: false });

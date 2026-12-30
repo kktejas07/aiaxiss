@@ -14,6 +14,7 @@ const say = (text) => { $('msg').textContent = text; };
 async function api(path, options = {}) {
   const res = await fetch('/api/' + path, { ...options, cache: 'no-store', headers: { Authorization: `Bearer ${sessionStorage.getItem(KEY)}`, 'Content-Type': 'application/json' } });
   if (res.status === 401) { signOut('That token was not accepted. Check ADMIN_TOKEN on the Backend app.'); throw new Error('401'); }
+  if (res.status === 429) { signOut('Too many wrong tokens. Wait 10 minutes, then try again.'); throw new Error('401'); }
   if (!res.ok) throw new Error(String(res.status));
   return res;
 }
