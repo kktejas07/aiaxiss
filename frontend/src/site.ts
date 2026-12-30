@@ -12,13 +12,13 @@ export const site = {
   formEndpoint: `${apiBase}/api/contact`,
   // Job applications with a resume post here.
   applyEndpoint: `${apiBase}/api/apply`,
-  // Looping videos from MotionSites. Download them into public/assets/ before launch and point these at the local copies.
-  orbVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260421_072701_f6a01abb-eb30-4559-9d6e-774362defbc3.mp4',
+  // Looping videos from MotionSites, compressed copies in public/assets/video (see README.md).
+  orbVideo: '/assets/video/orb.mp4',
   videos: {
-    mind: 'https://d8j0ntlcm91z4.cloudfront.net/user_3GJaYKPxdnQG0Q9O26lu6DPmcHu/hf_20260805_194708_00125347-2b0b-415a-b0da-8becba502d80.mp4', // Particle Mind
-    earth: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_075403_cdef1498-fe05-4e5a-9c3e-b59842b982ee.mp4', // Earth Night Edge
-    layers: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261020_063332_83c523d2-8bc7-44d5-aed3-fb3f42082a75.mp4', // Data Layers
-    ribbon: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4', // Blue Ribbon
+    mind: '/assets/video/mind.mp4', // Particle Mind
+    earth: '/assets/video/earth.mp4', // Earth Night Edge
+    layers: '/assets/video/layers.mp4', // Data Layers
+    ribbon: '/assets/video/ribbon.mp4', // Blue Ribbon
   },
   clients: ['IBM', 'Apple', 'Barclays', 'PayPal', 'Mastercard', 'Fidelity', 'Vanguard', 'Comcast', 'Capgemini', 'Infosys', 'Cognizant', 'State of New Jersey'],
 };

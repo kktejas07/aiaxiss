@@ -15,7 +15,7 @@ npm run build    # production files in dist/
 1. **Client names** – `site.clients` in `src/site.ts` is shown publicly on the Home page. Keep only names you have permission to use.
 2. **Legal text** – the Privacy policy and Terms (`src/pages/Misc.tsx`) are plain-language drafts. Have legal counsel review them.
 3. **Copy review** – service descriptions and the healthcare, banking and public-sector statements are drafts. Remove anything you cannot back up.
-4. **Videos** – the looping videos load from MotionSites' servers (URLs in `src/site.ts`). Download them into `public/assets/` and point `site.ts` at the local copies so the site does not depend on those links.
+4. **Videos** – the looping videos come from MotionSites and are served from `public/assets/video/`, compressed to 720p without sound. To swap one, use `ffmpeg -i in.mp4 -an -vf scale=-2:720 -c:v libx264 -crf 28 -pix_fmt yuv420p -movflags +faststart out.mp4` and give it a new file name, because browsers keep the old one for 30 days. Check your MotionSites licence covers production use.
 5. **Book a call** – set `calendarUrl` in `src/site.ts` to show a booking link on the Contact page.
 
 ## Contact form

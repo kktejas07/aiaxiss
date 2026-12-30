@@ -90,7 +90,7 @@ function Benefits() {
         </div>
         <div className={`${card} flex flex-col`}>
           <div className="relative w-full overflow-hidden" style={{ height: '75%' }}>
-            <video className="block h-full w-full object-cover" src={site.orbVideo} autoPlay loop muted playsInline />
+            <LazyVideo className="block h-full w-full object-cover" src={site.orbVideo} />
             <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[var(--card2)]" />
           </div>
           <div className="flex flex-1 items-center justify-start p-6 sm:p-8">
