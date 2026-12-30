@@ -2,6 +2,7 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { Pool } = require('pg');
 
 const PORT = process.env.PORT || 3000;
@@ -66,6 +67,8 @@ async function initDb() {
       message TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
+    ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
+    ALTER TABLE applications ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
   `);
   const { rowCount } = await pool.query('SELECT 1 FROM welcome_messages LIMIT 1');
   if (rowCount === 0) {
@@ -266,15 +269,16 @@ app.post('/api/apply', async (req, res) => {
 });
 
 // List applications (without the files) and download one resume. Both need ADMIN_TOKEN.
+const sha = (v) => crypto.createHash('sha256').update(v).digest();
 function isAdmin(req) {
   const token = process.env.ADMIN_TOKEN;
-  return !!token && req.headers.authorization === `Bearer ${token}`;
+  return !!token && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${token}`));
 }
 app.get('/api/applications', async (req, res) => {
   if (!isAdmin(req)) return res.sendStatus(401);
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
-    const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
+    const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, status, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
     res.json(rows);
   } catch (err) {
     console.error('GET /api/applications failed:', err.message);
@@ -299,8 +303,7 @@ app.get('/api/applications/:id/resume', async (req, res) => {
 // Read the enquiries. Only works when ADMIN_TOKEN is set in the environment:
 //   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<backend-domain>/api/enquiries
 app.get('/api/enquiries', async (req, res) => {
-  const token = process.env.ADMIN_TOKEN;
-  if (!token || req.headers.authorization !== `Bearer ${token}`) return res.sendStatus(401);
+  if (!isAdmin(req)) return res.sendStatus(401);
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 500');
@@ -310,6 +313,36 @@ app.get('/api/enquiries', async (req, res) => {
     res.status(500).json({ ok: false });
   }
 });
+
+// Marks an enquiry or application as new, replied or closed. The inbox page uses this.
+const STATUSES = ['new', 'replied', 'closed'];
+for (const table of ['enquiries', 'applications']) {
+  app.post(`/api/${table}/:id/status`, async (req, res) => {
+    if (!isAdmin(req)) return res.sendStatus(401);
+    const status = (req.body || {}).status;
+    if (!STATUSES.includes(status) || !/^\d{1,9}$/.test(req.params.id)) return res.sendStatus(400);
+    if (!pool || !dbReady) return res.status(503).json({ ok: false });
+    try {
+      const { rowCount } = await pool.query(`UPDATE ${table} SET status = $1 WHERE id = $2`, [status, Number(req.params.id)]);
+      if (!rowCount) return res.sendStatus(404);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error(`POST /api/${table}/:id/status failed:`, err.message);
+      res.status(500).json({ ok: false });
+    }
+  });
+}
+
+// ---- Inbox page -----------------------------------------------------------
+// A private page at /inbox to read enquiries and applications and draft replies. The page itself holds no
+// data: it asks for ADMIN_TOKEN and calls the routes above. It never sends anything.
+app.use('/inbox', (req, res, next) => {
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+}, express.static(path.join(__dirname, 'inbox')));
 
 // ---- News posts -----------------------------------------------------------
 // Posts are JSON files in backend/content/posts (one file per post, named <slug>.json).
