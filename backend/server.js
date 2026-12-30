@@ -9,20 +9,23 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 const app = express();
-// How many proxies sit in front of this server. Dokploy's Traefik is one; use 2 if a CDN such as Cloudflare is added.
+// How many proxies sit in front of this server. Dokploy's Traefik is one; for a CDN see .env.example.
 // Express then takes the visitor's address (req.ip) from the proxy, not from whatever the caller sent.
-const hops = Number(process.env.TRUST_PROXY ?? 1);
+const hops = Number(process.env.TRUST_PROXY || 1);
 app.set('trust proxy', Number.isInteger(hops) && hops >= 0 ? hops : 1);
 // Job applications carry a resume (base64 in JSON), so that one route gets a larger body limit.
 const smallJson = express.json({ limit: '50kb' });
 const applyJson = express.json({ limit: '8mb' });
 app.use((req, res, next) => (req.path === '/api/apply' ? applyJson : smallJson)(req, res, next));
 
-// Simple CORS so the Expo web build (different origin in Dockploy) can call the API.
+// The website lives on another address, so its public routes allow other origins. Everything else, such as
+// the routes the inbox page uses, answers only pages served from here.
+const PUBLIC_API = /^\/(health|api\/(contact|apply|welcome|posts))(\/|$)/;
 app.use((req, res, next) => {
+  if (!PUBLIC_API.test(req.path)) return next();
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
@@ -282,6 +285,7 @@ function requireAdmin(req, res, next) {
   if (f && f.count >= 20) return res.sendStatus(429);
   const token = process.env.ADMIN_TOKEN;
   if (token && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${token}`))) return next();
+  if (!req.headers.authorization) return res.sendStatus(401); // not an attempt, so not counted
   if (failures.size > 5000) for (const [ip, x] of failures) if (now - x.since >= FAIL_WINDOW) failures.delete(ip);
   failures.set(req.ip, { since: f ? f.since : now, count: f ? f.count + 1 : 1 });
   res.sendStatus(401);
