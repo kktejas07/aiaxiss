@@ -55,7 +55,7 @@ function drafts(kind, r) {
   if (kind === 'enquiries') {
     const topic = r.need && r.need !== 'Something else' ? ` about ${r.need}` : '';
     const subject = `Your enquiry to AI AXISS${topic}`;
-    const list = (QUESTIONS[r.need] || DEFAULT_QUESTIONS).map((q) => `- ${q}`).join('\n');
+    const list = (Object.hasOwn(QUESTIONS, r.need || '') ? QUESTIONS[r.need] : DEFAULT_QUESTIONS).map((q) => `- ${q}`).join('\n');
     return [
       ['Ask for details', subject, `${hi}Thank you for contacting AI AXISS${topic}.\n\nSo the right person can help you, could you tell us:\n${list}\n\nIf a call is easier, send two times that suit you and your time zone.\n\n${SIGN}`],
       ['Offer a call', subject, `${hi}Thank you for contacting AI AXISS${topic}.\n\nWe would like to hear more on a short call. Could you send two times that suit you this week or next, with your time zone?\n\n${SIGN}`],
@@ -103,7 +103,8 @@ async function download(r) {
 }
 
 async function setStatus(kind, r, status) {
-  try { await api(`${kind}/${r.id}/status`, { method: 'POST', body: JSON.stringify({ status }) }); r.status = status; say(''); render(); } catch { say("Couldn't save the status. Try again."); }
+  try { await api(`${kind}/${r.id}/status`, { method: 'POST', body: JSON.stringify({ status }) }); r.status = status; say(''); render(); } catch { say("Couldn't save the status. Try again."); return false; }
+  return true;
 }
 
 function card(kind, r) {
@@ -111,7 +112,7 @@ function card(kind, r) {
   const when = new Date(r.created_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
   const status = el('select', { ariaLabel: `Status of ${r.name}` });
   for (const s of ['new', 'replied', 'closed']) status.append(el('option', { value: s, textContent: s[0].toUpperCase() + s.slice(1), selected: s === r.status }));
-  status.onchange = () => setStatus(kind, r, status.value);
+  status.onchange = async () => { if (!(await setStatus(kind, r, status.value))) status.value = r.status; };
   const reply = el('button', { type: 'button', className: 'main', textContent: 'Draft a reply' });
   const node = el('article', {},
     el('div', { className: 'top' }, el('h2', { textContent: r.name }), el('span', { className: `tag ${r.status}`, textContent: r.status })),
