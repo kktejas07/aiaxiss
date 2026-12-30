@@ -208,7 +208,7 @@ app.post('/api/contact', async (req, res) => {
       'INSERT INTO enquiries (name, company, email, need, message) VALUES ($1, $2, $3, $4, $5) RETURNING id',
       [name, company || null, email, need || null, message || null]
     );
-    console.log(`New enquiry from ${email} (${need || 'no topic'})`);
+    console.log(`New enquiry ${rows[0].id}`);
     res.json({ ok: true });
     emailEnquiry(rows[0].id, { name, company, email, need, message });
   } catch (err) {
@@ -255,7 +255,7 @@ app.post('/api/apply', async (req, res) => {
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
       [jobId || null, jobTitle || null, name, email, phone || null, linkedin || null, note || null, resumeName, type.mime, file]
     );
-    console.log(`New application from ${email} (${jobTitle || 'general'})`);
+    console.log(`New application ${rows[0].id}`);
     res.json({ ok: true });
     if (mailer) {
       mailer.sendMail({
@@ -275,6 +275,9 @@ app.post('/api/apply', async (req, res) => {
 
 // List applications (without the files) and download one resume. Both need ADMIN_TOKEN.
 // After 20 wrong tokens in 10 minutes an address has to wait, even with the right one.
+// A token shorter than 32 characters is ignored, so these routes stay closed until a longer one is set.
+const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || '').length >= 32 ? process.env.ADMIN_TOKEN : '';
+if (process.env.ADMIN_TOKEN && !ADMIN_TOKEN) console.warn('ADMIN_TOKEN is shorter than 32 characters - the inbox stays closed. Create one with: openssl rand -hex 32');
 const FAIL_WINDOW = 10 * 60 * 1000;
 const failures = new Map();
 const sha = (v) => crypto.createHash('sha256').update(v).digest();
@@ -283,8 +286,7 @@ function requireAdmin(req, res, next) {
   let f = failures.get(req.ip);
   if (f && now - f.since >= FAIL_WINDOW) { failures.delete(req.ip); f = undefined; }
   if (f && f.count >= 20) return res.sendStatus(429);
-  const token = process.env.ADMIN_TOKEN;
-  if (token && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${token}`))) return next();
+  if (ADMIN_TOKEN && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${ADMIN_TOKEN}`))) return next();
   if (!req.headers.authorization) return res.sendStatus(401); // not an attempt, so not counted
   if (failures.size > 5000) for (const [ip, x] of failures) if (now - x.since >= FAIL_WINDOW) failures.delete(ip);
   failures.set(req.ip, { since: f ? f.since : now, count: f ? f.count + 1 : 1 });

@@ -48,6 +48,14 @@ npm install
 npm run dev      # http://localhost:5173
 ```
 
+Backend tests for the inbox sign-in (no database needed):
+
+```bash
+cd backend
+npm install
+npm test
+```
+
 ## Deploy in Dockploy
 
 The Dockploy project **AI Axiss Inc** already has three services: the PostgreSQL
