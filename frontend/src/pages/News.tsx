@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMeta } from '../meta';
 import { Band, CtaBand, Eyebrow, H2, PageHero, Wrap } from '../components/ui';
 
@@ -29,9 +30,9 @@ export default function News() {
       <PageHero eyebrow="News" h1={['HR tech', 'and', 'immigration']} intro="Short summaries of what is changing in HR technology and US immigration, each linked to its original source." />
       <Band>
         <Wrap>
-          <Eyebrow>Latest</Eyebrow><H2>This week's updates</H2>
+          <Eyebrow>Latest</Eyebrow><H2>HR tech and immigration updates</H2>
           {posts === null && <p className="text-muted">Loading…</p>}
-          {posts !== null && posts.length === 0 && <p className="text-muted">No updates yet. Check back soon.</p>}
+          {posts !== null && posts.length === 0 && <p className="text-muted">The first updates are on their way. Until then, read our <Link to="/insights" className="font-medium text-ac">insights</Link>.</p>}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {(posts ?? []).map((p) => (
               <article key={p.slug} className="lift flex flex-col gap-3 rounded-2xl border border-line bg-card px-7 py-8">

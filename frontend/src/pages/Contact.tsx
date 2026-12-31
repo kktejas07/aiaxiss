@@ -7,7 +7,7 @@ import { site } from '../site';
 const extra = ['Mobile app development', 'Job application', 'Consultant profile', 'Something else'];
 
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limit'>('idle');
   useMeta('Contact AI AXISS', 'Tell AI AXISS what you are building or hiring for. Email hr@aiaxiss.com or call +1 609-434-9913.');
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -15,7 +15,7 @@ export default function Contact() {
     setStatus('sending');
     try {
       const res = await fetch(site.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      setStatus(res.ok ? 'sent' : 'error');
+      setStatus(res.ok ? 'sent' : res.status === 429 ? 'limit' : 'error');
     } catch { setStatus('error'); }
   }
   const field = 'min-h-[48px] w-full rounded-[10px] border border-line2 bg-bg px-3.5 py-3 text-base text-fg outline-none focus:border-sky focus:ring-2 focus:ring-sky/40';
@@ -53,6 +53,7 @@ export default function Contact() {
             {/* Hidden from people; bots that fill it in are ignored by the server. */}
             <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             {status === 'error' && <p className="text-sm text-red-400" role="alert">Couldn't send your message. Email us at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> instead.</p>}
+            {status === 'limit' && <p className="text-sm text-red-400" role="alert">Too many messages from your network. Please wait 10 minutes and try again, or email us at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>}
             <button type="submit" disabled={status === 'sending'} className="min-h-[52px] self-start rounded-full bg-btn px-7 font-semibold text-white transition-all hover:shadow-[0_0_0_6px_rgba(96,165,250,0.3)] disabled:opacity-60">{status === 'sending' ? 'Sending…' : 'Send message'}</button>
           </form>
         )}

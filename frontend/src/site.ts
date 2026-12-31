@@ -36,7 +36,7 @@ export const hiddenPages = ['education'];
 export const isHidden = (path?: string) => !!path && hiddenPages.includes(path.replace(/^\//, ''));
 
 const allPages: { title: string; links: [string, string][] }[] = [
-  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
+  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/news', 'News'], ['/contact', 'Contact']] },
   { title: 'Services', links: [['/capabilities', 'All capabilities'], ['/solutions', 'Solutions overview'], ['/ai-integration', 'AI integration'], ['/product-development', 'Product development'], ['/mobile-apps', 'Mobile apps'], ['/application-support', 'Application support'], ['/it-support', 'IT support']] },
   { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/education', 'Education'], ['/public-sector', 'Public sector']] },
   { title: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },

@@ -143,13 +143,14 @@ app.post('/api/welcome/visit', async (req, res) => {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
-// Very small in-memory limiter: at most 5 enquiries per IP every 10 minutes.
+// Very small in-memory limiter: at most 5 enquiries and 5 applications per IP every 10 minutes.
 const recent = new Map();
-function tooMany(ip) {
+function tooMany(kind, ip) {
+  const key = `${kind} ${ip}`;
   const now = Date.now();
-  const hits = (recent.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  const hits = (recent.get(key) || []).filter((t) => now - t < 10 * 60 * 1000);
   hits.push(now);
-  recent.set(ip, hits);
+  recent.set(key, hits);
   if (recent.size > 5000) recent.clear();
   return hits.length > 5;
 }
@@ -201,7 +202,7 @@ app.post('/api/contact', async (req, res) => {
   if (!name || !EMAIL_RE.test(email)) {
     return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
   }
-  if (tooMany(req.ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
+  if (tooMany('contact', req.ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Please wait 10 minutes and try again.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
@@ -239,7 +240,7 @@ app.post('/api/apply', async (req, res) => {
   const note = clean(body.note, 3000);
   const jobId = clean(body.jobId, 100);
   const jobTitle = clean(body.jobTitle, 200);
-  const resumeName = clean(body.resumeName, 200).replace(/[^\w.\- ()]/g, '_');
+  const resumeName = clean(body.resumeName, 200).normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_.\- ()]/gu, '_');
   if (!name || !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
   if (typeof body.resume !== 'string' || !resumeName) return res.status(400).json({ ok: false, error: 'Attach your resume.' });
   const file = Buffer.from(body.resume, 'base64');
@@ -247,7 +248,7 @@ app.post('/api/apply', async (req, res) => {
   const type = RESUME_TYPES.find((t) => t.ext === ext && t.magic.every((b, i) => file[i] === b));
   if (!type) return res.status(400).json({ ok: false, error: 'Resume must be a PDF, DOC or DOCX file.' });
   if (file.length === 0 || file.length > RESUME_MAX) return res.status(400).json({ ok: false, error: 'Resume must be 5 MB or smaller.' });
-  if (tooMany(req.ip)) return res.status(429).json({ ok: false, error: 'Too many submissions. Try again later.' });
+  if (tooMany('apply', req.ip)) return res.status(429).json({ ok: false, error: 'Too many applications from your network. Please wait 10 minutes and try again.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
@@ -307,8 +308,8 @@ app.get('/api/applications/:id/resume', requireAdmin, async (req, res) => {
   try {
     const { rows } = await pool.query('SELECT resume_name, resume_type, resume FROM applications WHERE id = $1', [Number(req.params.id) || 0]);
     if (!rows[0]) return res.sendStatus(404);
+    res.attachment(rows[0].resume_name); // also sends names with accents in the encoded form browsers read
     res.setHeader('Content-Type', rows[0].resume_type);
-    res.setHeader('Content-Disposition', `attachment; filename="${rows[0].resume_name}"`);
     res.send(rows[0].resume);
   } catch (err) {
     console.error('GET /api/applications/:id/resume failed:', err.message);
