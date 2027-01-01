@@ -26,7 +26,7 @@ export default function App() {
   }, [light]);
   // A link such as /careers#open-roles goes to that part of the page, and opens it if it is a closed role.
   useEffect(() => {
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
     if (!target) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (target instanceof HTMLDetailsElement) target.open = true;
     target.scrollIntoView();
