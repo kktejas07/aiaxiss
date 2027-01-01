@@ -15,7 +15,7 @@ export default function About() {
       <PageHero eyebrow="About" h1={['A group of builders,', 'working', 'across two continents']} intro="AI AXISS builds AI systems and the teams that run them. We started in 2015 and have grown into a company of products and services that share one engineering culture." />
       <Band>
         <Wrap className="flex flex-wrap items-center gap-14">
-          <div className="flex min-w-[300px] flex-[2] flex-col gap-4">
+          <div className="flex min-w-[min(100%,300px)] flex-[2] flex-col gap-4">
             <Eyebrow>Founder</Eyebrow>
             <Reveal><h2 className="font-display text-3xl font-medium leading-[1.1] md:text-[46px]">Krishna Chintakayala</h2></Reveal>
             <p className="text-[17px] text-sub">An entrepreneur who builds companies and product verticals. Krishna spent years designing and engineering digital products inside large US enterprises before founding the company, and he still works close to the product and the people who build it.</p>

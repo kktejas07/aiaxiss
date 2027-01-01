@@ -46,11 +46,11 @@ export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
           {p.secs.map(([h, paras], i) => (
             <div key={h} className="flex flex-wrap gap-x-12 gap-y-4 border-b border-line py-8">
               <h2 className="w-[280px] shrink-0 font-display text-[22px] font-medium"><span className="mr-3 text-sm text-ac">{String(i + 1).padStart(2, '0')}</span>{h}</h2>
-              <div className="flex min-w-[280px] flex-1 flex-col gap-3 text-sub">{paras.map((t) => <p key={t}>{t}</p>)}</div>
+              <div className="flex min-w-[min(100%,280px)] flex-1 flex-col gap-3 text-sub">{paras.map((t) => <p key={t}>{t}</p>)}</div>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted">Last updated: {p.updated}. Questions: <a className="text-ac" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p className="mt-8 text-sm text-muted">Last updated: {p.updated}. Questions: <a className="text-ac underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </section>
     </>
   );

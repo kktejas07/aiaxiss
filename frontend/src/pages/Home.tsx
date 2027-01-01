@@ -6,7 +6,7 @@ import LazyVideo from '../components/LazyVideo';
 import { Band, CtaBand, Eyebrow, H2, Tiles, Wrap } from '../components/ui';
 import home from '../data/home.json';
 import { faq } from '../data/faq';
-import { isHidden, site } from '../site';
+import { capSlug, isHidden, site } from '../site';
 import { useMeta } from '../meta';
 
 const stats: [string, string][] = [['2015', 'Founded'], ['20+', 'Enterprise programs served'], ['2', 'Hubs: Princeton, NJ and Hyderabad'], ['US + India', 'Onshore and offshore delivery']];
@@ -153,7 +153,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {home.caps.map((c, i) => (
               <Reveal key={c.n} delay={(i % 3) * 100}>
-                <Link to="/capabilities" className="lift flex h-full min-h-[220px] flex-col gap-3.5 rounded-2xl border border-line bg-card px-6 py-7">
+                <Link to={`/capabilities?show=${capSlug(c.t)}`} className="lift flex h-full min-h-[220px] flex-col gap-3.5 rounded-2xl border border-line bg-card px-6 py-7">
                   <span className="font-display text-sm text-ac">{c.n}</span>
                   <span className="font-display text-[22px] leading-tight">{c.t}</span>
                   <span className="flex-1 text-[14.5px] text-muted">{c.d}</span>
@@ -186,12 +186,12 @@ export default function Home() {
 
       <Band>
         <Wrap className="flex flex-wrap gap-12">
-          <div className="min-w-[280px] flex-1">
+          <div className="min-w-[min(100%,280px)] flex-1">
             <Eyebrow>Industries</Eyebrow>
             <H2 className="!mb-5">Where our people already work</H2>
             <p className="max-w-[420px] text-muted">Regulated, high-volume environments where security reviews, audits and uptime are part of the job.</p>
           </div>
-          <div className="flex min-w-[300px] flex-[2] flex-col">
+          <div className="flex min-w-[min(100%,300px)] flex-[2] flex-col">
             {(home.inds as { t: string; d: string; page?: string }[]).filter((it) => !isHidden(it.page)).map((it) => (
               <div key={it.t} className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-line py-5"><span className="font-display text-[22px]">{it.t}</span><span className="text-[15px] text-muted">{it.d}</span></div>
             ))}

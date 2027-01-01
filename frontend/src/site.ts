@@ -42,3 +42,8 @@ const allPages: { title: string; links: [string, string][] }[] = [
   { title: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },
 ];
 export const sitemap = allPages.map((g) => ({ ...g, links: g.links.filter(([to]) => !isHidden(to)) }));
+
+// The contact page with this topic already chosen in the form.
+export const contactAbout = (topic: string) => `/contact?need=${encodeURIComponent(topic)}`;
+// The Capabilities page opened on one capability.
+export const capSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');

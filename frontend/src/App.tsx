@@ -19,12 +19,18 @@ function readTheme() {
 
 export default function App() {
   const [light, setLight] = useState(readTheme);
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     document.documentElement.classList.toggle('light', light);
     try { localStorage.setItem('axiss-theme', light ? 'light' : 'dark'); } catch { /* storage unavailable */ }
   }, [light]);
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // A link such as /careers#open-roles goes to that part of the page, and opens it if it is a closed role.
+  useEffect(() => {
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (!target) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    target.scrollIntoView();
+  }, [pathname, hash, hash && key]);
   return (
     <div className="relative min-h-screen bg-bg text-fg">
       <Navbar light={light} onToggleTheme={() => setLight((l) => !l)} />

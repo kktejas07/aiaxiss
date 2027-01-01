@@ -34,7 +34,7 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId: string; jobTitle
   if (status === 'sent') return <p className="rounded-xl border border-line2 bg-chip px-5 py-4 text-[15px]" role="status">Thanks. Your application for {jobTitle} has been received. We will reply to the email you gave.</p>;
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-2xl border border-line bg-bg p-5 sm:p-6">
-      <div className="font-display text-xl">Apply for this role</div>
+      <div className="font-display text-xl">{jobId === 'general' ? 'Send your resume' : 'Apply for this role'}</div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label htmlFor={id('name')} className="flex flex-col gap-1.5 text-sm text-sub">Full name<input id={id('name')} name="name" className={field} type="text" autoComplete="name" required /></label>
         <label htmlFor={id('email')} className="flex flex-col gap-1.5 text-sm text-sub">Email<input id={id('email')} name="email" className={field} type="email" autoComplete="email" required /></label>

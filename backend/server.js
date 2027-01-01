@@ -308,7 +308,10 @@ app.get('/api/applications/:id/resume', requireAdmin, async (req, res) => {
   try {
     const { rows } = await pool.query('SELECT resume_name, resume_type, resume FROM applications WHERE id = $1', [Number(req.params.id) || 0]);
     if (!rows[0]) return res.sendStatus(404);
-    res.attachment(rows[0].resume_name); // also sends names with accents in the encoded form browsers read
+    // A plain name for old programs, and the full one, with accents, in the encoded form browsers read.
+    const name = rows[0].resume_name;
+    const encoded = encodeURIComponent(name).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+    res.setHeader('Content-Disposition', `attachment; filename="${name.replace(/[^\w.\- ()]/g, '_')}"; filename*=UTF-8''${encoded}`);
     res.setHeader('Content-Type', rows[0].resume_type);
     res.send(rows[0].resume);
   } catch (err) {
