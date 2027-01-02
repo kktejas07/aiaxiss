@@ -12,7 +12,7 @@ const legal: Record<'privacy' | 'terms', { title: string; desc: string; h1: stri
       ['Information we collect', ['When you use the contact form we collect what you enter: your name, company, email address, the topic you choose and your message. If you email or call us, we receive whatever you choose to share.', 'When you apply for a job we collect your name, email address, phone number, LinkedIn profile if you give it, your note and the resume you upload. We use these only to consider you for work with us.', 'Our servers keep standard technical logs, such as IP address and browser type, for security and troubleshooting.']],
       ['How we use it', ['We use your information to reply to you, to discuss the services or roles you asked about, and to keep the website secure. We do not sell personal information.']],
       ['Cookies and analytics', ['This website does not set advertising cookies. It stores one preference in your browser, your choice of light or dark theme. If we add analytics later, we will update this policy first.']],
-      ['Third-party services', ['Pages load fonts from Google Fonts and background videos from a content delivery network. Those providers receive your IP address as part of delivering the files.']],
+      ['Third-party services', ['Pages load fonts from Google Fonts. Google receives your IP address as part of delivering the files.']],
       ['Sharing', ['We share information only with service providers who host and operate this website for us, or when the law requires it.']],
       ['Retention', ['We keep enquiries for as long as needed to respond and to maintain a record of our business conversations, then delete them.']],
       ['Your choices', ['You can ask us to show you, correct or delete the personal information we hold about you by emailing us.']],
@@ -46,11 +46,11 @@ export function Legal({ kind }: { kind: 'privacy' | 'terms' }) {
           {p.secs.map(([h, paras], i) => (
             <div key={h} className="flex flex-wrap gap-x-12 gap-y-4 border-b border-line py-8">
               <h2 className="w-[280px] shrink-0 font-display text-[22px] font-medium"><span className="mr-3 text-sm text-ac">{String(i + 1).padStart(2, '0')}</span>{h}</h2>
-              <div className="flex min-w-[280px] flex-1 flex-col gap-3 text-sub">{paras.map((t) => <p key={t}>{t}</p>)}</div>
+              <div className="flex min-w-[min(100%,280px)] flex-1 flex-col gap-3 text-sub">{paras.map((t) => <p key={t}>{t}</p>)}</div>
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm text-muted">Last updated: {p.updated}. Questions: <a className="text-ac" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p className="mt-8 text-sm text-muted">Last updated: {p.updated}. Questions: <a className="text-ac underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
       </section>
     </>
   );

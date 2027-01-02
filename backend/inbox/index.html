@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI AXISS inbox</title>
+<link rel="stylesheet" href="inbox.css">
+</head>
+<body>
+<header><h1>AI AXISS inbox</h1><button id="out" type="button" hidden>Sign out</button></header>
+<main>
+  <form id="login" hidden>
+    <label for="token">Admin token</label>
+    <input id="token" type="password" autocomplete="current-password" required>
+    <button type="submit" class="main">Open inbox</button>
+    <p class="hint">This is the ADMIN_TOKEN set on the Backend app in Dokploy.</p>
+  </form>
+  <p id="msg" role="status"></p>
+  <div id="box" hidden>
+    <div class="bar">
+      <div role="group" aria-label="Show">
+        <button type="button" data-kind="enquiries"></button>
+        <button type="button" data-kind="applications"></button>
+      </div>
+      <label>Status
+        <select id="filter"><option value="open">Not closed</option><option value="new">New</option><option value="replied">Replied</option><option value="closed">Closed</option><option value="all">All</option></select>
+      </label>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div id="list"></div>
+  </div>
+</main>
+<script src="inbox.js"></script>
+</body>
+</html>

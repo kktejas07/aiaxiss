@@ -38,7 +38,7 @@ export default function Jobs() {
           ))}
         </div>
         <Reveal className="mt-10">
-          <details className="job group rounded-2xl border border-line bg-card open:border-line2">
+          <details id="general" className="job group rounded-2xl border border-line bg-card open:border-line2">
             <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-6 sm:px-8 [&::-webkit-details-marker]:hidden">
               <span className="flex flex-col gap-1.5"><span className="font-display text-2xl leading-tight">Don't see your role?</span><span className="text-sm text-muted">Send a general application and we will keep your resume on file.</span></span>
               <span className="text-sm font-medium text-ac group-open:hidden">Send resume +</span><span className="hidden text-sm font-medium text-ac group-open:inline">Close −</span>

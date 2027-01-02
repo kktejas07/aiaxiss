@@ -14,7 +14,7 @@
   --bg: #000000; --alt: #06080B; --card: #0C1014; --card2: #0A0A0A; --chip: #11161C;
   --line: #1D232B; --line2: #2B3440; --fg: #FFFFFF; --sub: #C4CDD6; --muted: #9BA7B3; --ac: #60A5FA;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { font-family: Inter, system-ui, sans-serif; background-color: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; transition: background-color .3s, color .3s; }
 ::selection { background-color: rgba(96, 165, 250, 0.35); }
 
@@ -28,6 +28,7 @@ body { font-family: Inter, system-ui, sans-serif; background-color: var(--bg); c
   html { scroll-behavior: auto; }
 }
 
+.no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
 .progress-bar { position: fixed; left: 0; top: 0; height: 2px; width: 100%; background: #2563EB; transform-origin: left; z-index: 70; pointer-events: none; }
 
 

@@ -2,22 +2,30 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { Pool } = require('pg');
 
 const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL;
 
 const app = express();
+// How many proxies sit in front of this server. Dokploy's Traefik is one; for a CDN see .env.example.
+// Express then takes the visitor's address (req.ip) from the proxy, not from whatever the caller sent.
+const hops = Number(process.env.TRUST_PROXY || 1);
+app.set('trust proxy', Number.isInteger(hops) && hops >= 0 ? hops : 1);
 // Job applications carry a resume (base64 in JSON), so that one route gets a larger body limit.
 const smallJson = express.json({ limit: '50kb' });
 const applyJson = express.json({ limit: '8mb' });
 app.use((req, res, next) => (req.path === '/api/apply' ? applyJson : smallJson)(req, res, next));
 
-// Simple CORS so the Expo web build (different origin in Dockploy) can call the API.
+// The website lives on another address, so its public routes allow other origins. Everything else, such as
+// the routes the inbox page uses, answers only pages served from here.
+const PUBLIC_API = /^\/(health|api\/(contact|apply|welcome|posts))(\/|$)/;
 app.use((req, res, next) => {
+  if (!PUBLIC_API.test(req.path)) return next();
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
@@ -66,6 +74,8 @@ async function initDb() {
       message TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
+    ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
+    ALTER TABLE applications ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
   `);
   const { rowCount } = await pool.query('SELECT 1 FROM welcome_messages LIMIT 1');
   if (rowCount === 0) {
@@ -133,13 +143,14 @@ app.post('/api/welcome/visit', async (req, res) => {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
-// Very small in-memory limiter: at most 5 enquiries per IP every 10 minutes.
+// Very small in-memory limiter: at most 5 enquiries and 5 applications per IP every 10 minutes.
 const recent = new Map();
-function tooMany(ip) {
+function tooMany(kind, ip) {
+  const key = `${kind} ${ip}`;
   const now = Date.now();
-  const hits = (recent.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+  const hits = (recent.get(key) || []).filter((t) => now - t < 10 * 60 * 1000);
   hits.push(now);
-  recent.set(ip, hits);
+  recent.set(key, hits);
   if (recent.size > 5000) recent.clear();
   return hits.length > 5;
 }
@@ -191,15 +202,14 @@ app.post('/api/contact', async (req, res) => {
   if (!name || !EMAIL_RE.test(email)) {
     return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
   }
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
-  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Try again later.' });
+  if (tooMany('contact', req.ip)) return res.status(429).json({ ok: false, error: 'Too many messages. Please wait 10 minutes and try again.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
       'INSERT INTO enquiries (name, company, email, need, message) VALUES ($1, $2, $3, $4, $5) RETURNING id',
       [name, company || null, email, need || null, message || null]
     );
-    console.log(`New enquiry from ${email} (${need || 'no topic'})`);
+    console.log(`New enquiry ${rows[0].id}`);
     res.json({ ok: true });
     emailEnquiry(rows[0].id, { name, company, email, need, message });
   } catch (err) {
@@ -230,7 +240,7 @@ app.post('/api/apply', async (req, res) => {
   const note = clean(body.note, 3000);
   const jobId = clean(body.jobId, 100);
   const jobTitle = clean(body.jobTitle, 200);
-  const resumeName = clean(body.resumeName, 200).replace(/[^\w.\- ()]/g, '_');
+  const resumeName = clean(body.resumeName, 200).normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_.\- ()]/gu, '_');
   if (!name || !EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'Name and a valid email are required.' });
   if (typeof body.resume !== 'string' || !resumeName) return res.status(400).json({ ok: false, error: 'Attach your resume.' });
   const file = Buffer.from(body.resume, 'base64');
@@ -238,8 +248,7 @@ app.post('/api/apply', async (req, res) => {
   const type = RESUME_TYPES.find((t) => t.ext === ext && t.magic.every((b, i) => file[i] === b));
   if (!type) return res.status(400).json({ ok: false, error: 'Resume must be a PDF, DOC or DOCX file.' });
   if (file.length === 0 || file.length > RESUME_MAX) return res.status(400).json({ ok: false, error: 'Resume must be 5 MB or smaller.' });
-  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').toString().split(',')[0].trim();
-  if (tooMany(ip)) return res.status(429).json({ ok: false, error: 'Too many submissions. Try again later.' });
+  if (tooMany('apply', req.ip)) return res.status(429).json({ ok: false, error: 'Too many applications from your network. Please wait 10 minutes and try again.' });
   if (!pool || !dbReady) return res.status(503).json({ ok: false, error: 'Not available right now.' });
   try {
     const { rows } = await pool.query(
@@ -247,7 +256,7 @@ app.post('/api/apply', async (req, res) => {
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
       [jobId || null, jobTitle || null, name, email, phone || null, linkedin || null, note || null, resumeName, type.mime, file]
     );
-    console.log(`New application from ${email} (${jobTitle || 'general'})`);
+    console.log(`New application ${rows[0].id}`);
     res.json({ ok: true });
     if (mailer) {
       mailer.sendMail({
@@ -266,29 +275,44 @@ app.post('/api/apply', async (req, res) => {
 });
 
 // List applications (without the files) and download one resume. Both need ADMIN_TOKEN.
-function isAdmin(req) {
-  const token = process.env.ADMIN_TOKEN;
-  return !!token && req.headers.authorization === `Bearer ${token}`;
+// After 20 wrong tokens in 10 minutes an address has to wait, even with the right one.
+// A token shorter than 32 characters is ignored, so these routes stay closed until a longer one is set.
+const ADMIN_TOKEN = (process.env.ADMIN_TOKEN || '').length >= 32 ? process.env.ADMIN_TOKEN : '';
+if (process.env.ADMIN_TOKEN && !ADMIN_TOKEN) console.warn('ADMIN_TOKEN is shorter than 32 characters - the inbox stays closed. Create one with: openssl rand -hex 32');
+const FAIL_WINDOW = 10 * 60 * 1000;
+const failures = new Map();
+const sha = (v) => crypto.createHash('sha256').update(v).digest();
+function requireAdmin(req, res, next) {
+  const now = Date.now();
+  let f = failures.get(req.ip);
+  if (f && now - f.since >= FAIL_WINDOW) { failures.delete(req.ip); f = undefined; }
+  if (f && f.count >= 20) return res.sendStatus(429);
+  if (ADMIN_TOKEN && crypto.timingSafeEqual(sha(req.headers.authorization || ''), sha(`Bearer ${ADMIN_TOKEN}`))) return next();
+  if (!req.headers.authorization) return res.sendStatus(401); // not an attempt, so not counted
+  if (failures.size > 5000) for (const [ip, x] of failures) if (now - x.since >= FAIL_WINDOW) failures.delete(ip);
+  failures.set(req.ip, { since: f ? f.since : now, count: f ? f.count + 1 : 1 });
+  res.sendStatus(401);
 }
-app.get('/api/applications', async (req, res) => {
-  if (!isAdmin(req)) return res.sendStatus(401);
+app.get('/api/applications', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
-    const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
+    const { rows } = await pool.query('SELECT id, job_id, job_title, name, email, phone, linkedin, note, resume_name, status, created_at FROM applications ORDER BY created_at DESC LIMIT 500');
     res.json(rows);
   } catch (err) {
     console.error('GET /api/applications failed:', err.message);
     res.status(500).json({ ok: false });
   }
 });
-app.get('/api/applications/:id/resume', async (req, res) => {
-  if (!isAdmin(req)) return res.sendStatus(401);
+app.get('/api/applications/:id/resume', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT resume_name, resume_type, resume FROM applications WHERE id = $1', [Number(req.params.id) || 0]);
     if (!rows[0]) return res.sendStatus(404);
+    // A plain name for old programs, and the full one, with accents, in the encoded form browsers read.
+    const name = rows[0].resume_name;
+    const encoded = encodeURIComponent(name).replace(/['()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+    res.setHeader('Content-Disposition', `attachment; filename="${name.replace(/[^\w.\- ()]/g, '_')}"; filename*=UTF-8''${encoded}`);
     res.setHeader('Content-Type', rows[0].resume_type);
-    res.setHeader('Content-Disposition', `attachment; filename="${rows[0].resume_name}"`);
     res.send(rows[0].resume);
   } catch (err) {
     console.error('GET /api/applications/:id/resume failed:', err.message);
@@ -298,9 +322,7 @@ app.get('/api/applications/:id/resume', async (req, res) => {
 
 // Read the enquiries. Only works when ADMIN_TOKEN is set in the environment:
 //   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://<backend-domain>/api/enquiries
-app.get('/api/enquiries', async (req, res) => {
-  const token = process.env.ADMIN_TOKEN;
-  if (!token || req.headers.authorization !== `Bearer ${token}`) return res.sendStatus(401);
+app.get('/api/enquiries', requireAdmin, async (req, res) => {
   if (!pool || !dbReady) return res.status(503).json({ ok: false });
   try {
     const { rows } = await pool.query('SELECT * FROM enquiries ORDER BY created_at DESC LIMIT 500');
@@ -310,6 +332,35 @@ app.get('/api/enquiries', async (req, res) => {
     res.status(500).json({ ok: false });
   }
 });
+
+// Marks an enquiry or application as new, replied or closed. The inbox page uses this.
+const STATUSES = ['new', 'replied', 'closed'];
+for (const table of ['enquiries', 'applications']) {
+  app.post(`/api/${table}/:id/status`, requireAdmin, async (req, res) => {
+    const status = (req.body || {}).status;
+    if (!STATUSES.includes(status) || !/^\d{1,9}$/.test(req.params.id)) return res.sendStatus(400);
+    if (!pool || !dbReady) return res.status(503).json({ ok: false });
+    try {
+      const { rowCount } = await pool.query(`UPDATE ${table} SET status = $1 WHERE id = $2`, [status, Number(req.params.id)]);
+      if (!rowCount) return res.sendStatus(404);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error(`POST /api/${table}/:id/status failed:`, err.message);
+      res.status(500).json({ ok: false });
+    }
+  });
+}
+
+// ---- Inbox page -----------------------------------------------------------
+// A private page at /inbox to read enquiries and applications and draft replies. The page itself holds no
+// data: it asks for ADMIN_TOKEN and calls the routes above. It never sends anything.
+app.use('/inbox', (req, res, next) => {
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'");
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+}, express.static(path.join(__dirname, 'inbox')));
 
 // ---- News posts -----------------------------------------------------------
 // Posts are JSON files in backend/content/posts (one file per post, named <slug>.json).

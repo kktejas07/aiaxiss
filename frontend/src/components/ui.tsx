@@ -103,7 +103,7 @@ export function Slots({ items, ratio }: { items: { label: string; t: string; d: 
     </div>
   );
 }
-export function PageHero({ eyebrow, h1, intro, cta = 'Talk to our team' }: { eyebrow: string; h1: string[]; intro: string; cta?: string }) {
+export function PageHero({ eyebrow, h1, intro, cta = 'Talk to our team', ctaTo = '/contact' }: { eyebrow: string; h1: string[]; intro: string; cta?: string; ctaTo?: string }) {
   return (
     <div className="relative overflow-hidden">
       <NeuralField density={0.6} className="absolute inset-0 opacity-70 [mask-image:linear-gradient(to_right,transparent_15%,black_75%)]" />
@@ -115,19 +115,19 @@ export function PageHero({ eyebrow, h1, intro, cta = 'Talk to our team' }: { eye
         </h1>
       </Reveal>
       <Reveal delay={240}><p className="max-w-[660px] text-lg text-sub">{intro}</p></Reveal>
-      <Reveal delay={360}><Pill to="/contact">{cta}</Pill></Reveal>
+      <Reveal delay={360}><Pill to={ctaTo}>{cta}</Pill></Reveal>
     </section>
     </div>
   );
 }
-export function CtaBand({ title, btn = 'Talk to our team' }: { title: string; btn?: string }) {
+export function CtaBand({ title, btn = 'Talk to our team', btnTo = '/contact' }: { title: string; btn?: string; btnTo?: string }) {
   return (
     <section className="force-dark relative isolate overflow-hidden border-t border-line bg-black text-white">
       <LazyVideo src={site.videos.ribbon} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-80" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/70 to-black/20" />
       <Wrap className="flex flex-col items-start gap-7 !py-28">
         <Reveal><h2 className="max-w-[760px] font-display text-3xl font-medium leading-[1.08] sm:text-4xl md:text-5xl">{title}</h2></Reveal>
-        <div className="flex flex-wrap gap-3"><Btn to="/contact">{btn}</Btn><Pill to="/solutions">All solutions</Pill></div>
+        <div className="flex flex-wrap gap-3"><Btn to={btnTo}>{btn}</Btn><Pill to="/solutions">All solutions</Pill></div>
       </Wrap>
     </section>
   );

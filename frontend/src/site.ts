@@ -12,13 +12,13 @@ export const site = {
   formEndpoint: `${apiBase}/api/contact`,
   // Job applications with a resume post here.
   applyEndpoint: `${apiBase}/api/apply`,
-  // Looping videos from MotionSites. Download them into public/assets/ before launch and point these at the local copies.
-  orbVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260421_072701_f6a01abb-eb30-4559-9d6e-774362defbc3.mp4',
+  // Looping videos from MotionSites, compressed copies in public/assets/video (see README.md).
+  orbVideo: '/assets/video/orb.mp4',
   videos: {
-    mind: 'https://d8j0ntlcm91z4.cloudfront.net/user_3GJaYKPxdnQG0Q9O26lu6DPmcHu/hf_20260805_194708_00125347-2b0b-415a-b0da-8becba502d80.mp4', // Particle Mind
-    earth: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_075403_cdef1498-fe05-4e5a-9c3e-b59842b982ee.mp4', // Earth Night Edge
-    layers: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261020_063332_83c523d2-8bc7-44d5-aed3-fb3f42082a75.mp4', // Data Layers
-    ribbon: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4', // Blue Ribbon
+    mind: '/assets/video/mind.mp4', // Particle Mind
+    earth: '/assets/video/earth.mp4', // Earth Night Edge
+    layers: '/assets/video/layers.mp4', // Data Layers
+    ribbon: '/assets/video/ribbon.mp4', // Blue Ribbon
   },
   clients: ['IBM', 'Apple', 'Barclays', 'PayPal', 'Mastercard', 'Fidelity', 'Vanguard', 'Comcast', 'Capgemini', 'Infosys', 'Cognizant', 'State of New Jersey'],
 };
@@ -36,9 +36,14 @@ export const hiddenPages = ['education'];
 export const isHidden = (path?: string) => !!path && hiddenPages.includes(path.replace(/^\//, ''));
 
 const allPages: { title: string; links: [string, string][] }[] = [
-  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/contact', 'Contact']] },
+  { title: 'Company', links: [['/', 'Home'], ['/about', 'About'], ['/careers', 'Careers'], ['/consultants', 'For consultants'], ['/insights', 'Insights'], ['/news', 'News'], ['/contact', 'Contact']] },
   { title: 'Services', links: [['/capabilities', 'All capabilities'], ['/solutions', 'Solutions overview'], ['/ai-integration', 'AI integration'], ['/product-development', 'Product development'], ['/mobile-apps', 'Mobile apps'], ['/application-support', 'Application support'], ['/it-support', 'IT support']] },
   { title: 'Domains', links: [['/banking', 'Banking and payments'], ['/hr-tech', 'HR tech'], ['/healthcare', 'Healthcare'], ['/education', 'Education'], ['/public-sector', 'Public sector']] },
   { title: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of use']] },
 ];
 export const sitemap = allPages.map((g) => ({ ...g, links: g.links.filter(([to]) => !isHidden(to)) }));
+
+// The contact page with this topic already chosen in the form.
+export const contactAbout = (topic: string) => `/contact?need=${encodeURIComponent(topic)}`;
+// The Capabilities page opened on one capability.
+export const capSlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
