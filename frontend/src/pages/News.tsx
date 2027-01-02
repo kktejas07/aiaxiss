@@ -19,19 +19,33 @@ type Post = {
 export default function News() {
   const [posts, setPosts] = useState<Post[] | null>(null);
   useMeta('HR tech and immigration news | AI AXISS', 'Short summaries of what is changing in HR technology and US immigration, each linked to its original source.');
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    fetch(`${API_URL}/api/posts?limit=50`)
-      .then((r) => (r.ok ? r.json() : { posts: [] }))
-      .then((d) => setPosts(Array.isArray(d.posts) ? d.posts : []))
-      .catch(() => setPosts([]));
-  }, []);
+    const stop = new AbortController();
+    const timer = window.setTimeout(() => stop.abort(), 15000); // a server that never answers counts as a failure
+    let gone = false;
+    setFailed(false);
+    fetch(`${API_URL}/api/posts?limit=50`, { signal: stop.signal })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((d) => { if (!Array.isArray(d.posts)) throw new Error('unexpected answer'); if (!gone) setPosts(d.posts); })
+      .catch(() => { if (!gone) setFailed(true); })
+      .finally(() => window.clearTimeout(timer));
+    return () => { gone = true; window.clearTimeout(timer); stop.abort(); };
+  }, [attempt]);
   return (
     <>
       <PageHero eyebrow="News" h1={['HR tech', 'and', 'immigration']} intro="Short summaries of what is changing in HR technology and US immigration, each linked to its original source." />
       <Band>
         <Wrap>
           <Eyebrow>Latest</Eyebrow><H2>HR tech and immigration updates</H2>
-          {posts === null && <p className="text-muted">Loading…</p>}
+          {failed && (
+            <div role="alert" className="flex flex-col items-start gap-4">
+              <p className="text-muted">We couldn't load the news just now. Please try again, or read our <Link to="/insights" className="font-medium text-ac">insights</Link>.</p>
+              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="min-h-[44px] rounded-full border border-line2 px-5 text-[15px] font-medium">Try again</button>
+            </div>
+          )}
+          {posts === null && !failed && <p className="text-muted">Loading…</p>}
           {posts !== null && posts.length === 0 && <p className="text-muted">The first updates are on their way. Until then, read our <Link to="/insights" className="font-medium text-ac">insights</Link>.</p>}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {(posts ?? []).map((p) => (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { nav, site, sitemap } from '../site';
@@ -13,6 +13,13 @@ export default function Navbar({ light, onToggleTheme }: { light: boolean; onTog
   const [progress, setProgress] = useState(0);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggle.current?.focus(); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
   useEffect(() => {
     const onScroll = () => {
       const track = document.getElementById('hero-track');
@@ -43,7 +50,7 @@ export default function Navbar({ light, onToggleTheme }: { light: boolean; onTog
               {light ? <Moon size={16} aria-hidden /> : <Sun size={16} aria-hidden />}
             </button>
             <Link to="/contact" className={`${pill} bg-btn text-white`}>Talk to us</Link>
-            <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="all-pages" className={`${pill} gap-2 border border-line2 text-fg`}>
+            <button ref={toggle} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="all-pages" className={`${pill} gap-2 border border-line2 text-fg`}>
               {open ? <X size={15} aria-hidden /> : <Menu size={15} aria-hidden />}
               <span className="hidden sm:inline">{open ? 'Close' : 'All pages'}</span>
               <span className="sr-only sm:hidden">{open ? 'Close menu' : 'All pages'}</span>

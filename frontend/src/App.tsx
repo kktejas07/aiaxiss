@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -20,14 +20,16 @@ function readTheme() {
 export default function App() {
   const [light, setLight] = useState(readTheme);
   const { pathname, hash, key } = useLocation();
+  const goingBack = useNavigationType() === 'POP';
   useEffect(() => {
     document.documentElement.classList.toggle('light', light);
     try { localStorage.setItem('axiss-theme', light ? 'light' : 'dark'); } catch { /* storage unavailable */ }
   }, [light]);
+  // A new page starts at the top; Back and Forward return to where the visitor was (the browser does that).
   // A link such as /careers#open-roles goes to that part of the page, and opens it if it is a closed role.
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (!target) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (!target) { if (!goingBack) window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     if (target instanceof HTMLDetailsElement) target.open = true;
     target.scrollIntoView();
   }, [pathname, hash, hash && key]);
