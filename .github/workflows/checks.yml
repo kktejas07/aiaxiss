@@ -1,0 +1,57 @@
+# Runs on every pull request and on main: backend tests, website build, and both Docker images.
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - name: The image starts and answers
+        run: |
+          docker build -t backend backend
+          docker run -d --name backend -p 3000:3000 backend
+          for i in $(seq 20); do curl -fs localhost:3000/health && break; sleep 1; done
+          curl -fs localhost:3000/health
+          curl -fs localhost:3000/inbox/ | grep -q '<title>'
+          curl -fs localhost:3000/api/posts | grep -q '"posts"'
+
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Type check, build and serve
+        run: |
+          docker build -t website frontend
+          docker run -d --name website -p 8080:80 website
+          for i in $(seq 20); do curl -fs localhost:8080/healthz && break; sleep 1; done
+      - name: Pages, missing pages and videos answer as they should
+        run: |
+          code() { curl -s -o /dev/null -w '%{http_code}' "localhost:8080$1"; }
+          for p in / /careers /contact /insights /sitemap.xml /assets/video/mind.mp4 /assets/video/mind.jpg; do
+            echo "$p $(code $p)"; test "$(code $p)" = 200
+          done
+          test "$(code /no-such-page)" = 404
+          curl -s localhost:8080/no-such-page | grep -q 'id="root"'
+          test "$(code /assets/no-such-file.js)" = 404
+          curl -sI localhost:8080/careers | grep -i 'cache-control: no-cache'
+          curl -sI localhost:8080/careers | grep -i 'x-content-type-options: nosniff'
+          curl -sI localhost:8080/assets/video/mind.jpg | grep -i 'max-age=2592000'
+          js=$(curl -s localhost:8080/ | grep -o '/assets/[^"]*\.js' | head -1)
+          curl -sI -H 'Accept-Encoding: gzip' "localhost:8080$js" | grep -i 'content-encoding: gzip'

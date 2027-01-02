@@ -37,7 +37,7 @@ export default function News() {
             {(posts ?? []).map((p) => (
               <article key={p.slug} className="lift flex flex-col gap-3 rounded-2xl border border-line bg-card px-7 py-8">
                 <span className="text-xs uppercase tracking-[0.14em] text-ac">
-                  {[p.category, new Date(p.published_at).toLocaleDateString()].filter(Boolean).join(' · ')}
+                  {[p.category, new Date(p.published_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })].filter(Boolean).join(' · ')}
                 </span>
                 <h3 className="font-display text-2xl">{p.title}</h3>
                 {p.summary && <p className="text-[15px] text-muted">{p.summary}</p>}
@@ -49,6 +49,7 @@ export default function News() {
               </article>
             ))}
           </div>
+          {!!posts?.length && <p className="mt-8 text-sm text-muted">This is general information, not legal advice. Check the source before you act on it.</p>}
         </Wrap>
       </Band>
       <CtaBand title="Need help with HR tech or immigration compliance?" />
