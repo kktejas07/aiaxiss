@@ -16,8 +16,11 @@ type Post = {
   published_at: string;
 };
 
+// Kept while the site is open, so that Back shows the list at once and at the same place. It still reloads behind it.
+let lastPosts: Post[] | null = null;
+
 export default function News() {
-  const [posts, setPosts] = useState<Post[] | null>(null);
+  const [posts, setPosts] = useState<Post[] | null>(lastPosts);
   useMeta('HR tech and immigration news | AI AXISS', 'Short summaries of what is changing in HR technology and US immigration, each linked to its original source.');
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -28,8 +31,8 @@ export default function News() {
     setFailed(false);
     fetch(`${API_URL}/api/posts?limit=50`, { signal: stop.signal })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((d) => { if (!Array.isArray(d.posts)) throw new Error('unexpected answer'); if (!gone) setPosts(d.posts); })
-      .catch(() => { if (!gone) setFailed(true); })
+      .then((d) => { if (!Array.isArray(d.posts)) throw new Error('unexpected answer'); lastPosts = d.posts; if (!gone) setPosts(d.posts); })
+      .catch(() => { if (!gone && !lastPosts) setFailed(true); })
       .finally(() => window.clearTimeout(timer));
     return () => { gone = true; window.clearTimeout(timer); stop.abort(); };
   }, [attempt]);

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDown } from 'lucide-react';
 import Reveal from './Reveal';
 import { Pill } from './ui';
@@ -58,7 +59,7 @@ export default function StrandsHero() {
           </div>
         </div>
         <Reveal delay={760} className="absolute bottom-5 left-1/2 -translate-x-1/2 sm:bottom-6">
-          <a href="#next" aria-label="Scroll to next section" className="flex h-11 w-11 items-center justify-center"><ArrowDown size={18} className="animate-bounce text-white/80" aria-hidden /></a>
+          <Link to="#next" aria-label="Scroll to next section" className="flex h-11 w-11 items-center justify-center"><ArrowDown size={18} className="animate-bounce text-white/80" aria-hidden /></Link>
         </Reveal>
       </section>
 

@@ -43,7 +43,7 @@ export default function ApplyForm({ jobId, jobTitle }: { jobId: string; jobTitle
       </div>
       <label htmlFor={id('resume')} className="flex flex-col gap-1.5 text-sm text-sub">Resume (PDF, DOC or DOCX, up to 5 MB)
         <input id={id('resume')} name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required
-          onChange={() => { setProblem(''); setStatus('idle'); }} className="text-sm text-sub file:mr-4 file:min-h-[44px] file:cursor-pointer file:rounded-full file:border file:border-solid file:border-line2 file:bg-chip file:px-5 file:text-sm file:font-medium file:text-fg" />
+          onChange={() => { setProblem(''); setStatus((s) => (s === 'error' ? 'idle' : s)); }} className="text-sm text-sub file:mr-4 file:min-h-[44px] file:cursor-pointer file:rounded-full file:border file:border-solid file:border-line2 file:bg-chip file:px-5 file:text-sm file:font-medium file:text-fg" />
       </label>
       <label htmlFor={id('note')} className="flex flex-col gap-1.5 text-sm text-sub">Anything you want us to know (optional)<textarea id={id('note')} name="note" className={field} rows={3} /></label>
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
